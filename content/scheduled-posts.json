@@ -1,5 +1,107 @@
 [
   {
+    "status": "published",
+    "publishAt": "2026-12-02T12:41:23.043Z",
+    "title": "Como levar remédios de uso contínuo ao exterior",
+    "slug": "viajar-com-remedios-de-uso-continuo-exterior",
+    "category": "Saúde em viagem",
+    "description": "Vai viajar com remédios de uso contínuo? Saiba como conferir as regras do destino, organizar a receita e planejar uma eventual reposição fora do Brasil.",
+    "readTime": 5,
+    "image": "viajar-com-remedios-de-uso-continuo-exterior.webp",
+    "imageAlt": "Bagagem de mão aberta, com uma nécessaire, embalagens de medicamentos e documentos de viagem sobre a mesa.",
+    "authorOrganization": true,
+    "sourcesCheckedAt": "2 de dezembro de 2026",
+    "imagePrompt": "Fotografia editorial ilustrativa em formato horizontal. Mala de mão aberta, pequena nécessaire, blísteres lacrados, frascos sem rótulos legíveis e receita dobrada sobre a mesa, em luz natural discreta. Sem marcas, texto ou pessoas.",
+    "sections": [
+      {
+        "heading": "O planejamento começa pelo itinerário",
+        "paragraphs": [
+          "Uma viagem de cinco semanas tem várias datas para conciliar. Para quem usa um medicamento todos os dias, uma das mais importantes vem antes do embarque: a data em que a quantidade disponível termina. Se a viagem inclui uma conexão em outro país ou se existe chance de voltar mais tarde, o planejamento ganha mais duas variáveis.",
+          "Anote os destinos, as conexões e a duração prevista antes da conversa com quem acompanha o seu tratamento. Assim, você consegue tratar de episódios bem concretos, como uma volta remarcada ou a necessidade de buscar reposição durante uma estadia mais longa."
+        ]
+      },
+      {
+        "heading": "Como conferir as regras para levar medicamentos na mala",
+        "paragraphs": [
+          "Procure o medicamento pelo princípio ativo, além do nome da marca. A mesma substância pode ter uma classificação diferente em outro país. Consulte a autoridade sanitária ou aduaneira oficial de cada destino e verifique se alguma regra também se aplica ao trânsito. Confira se há exigência de autorização, documentação ou limite de quantidade para uso pessoal.",
+          "Se o itinerário muda na véspera, vale conferir também a nova conexão. Se alguma regra impedir o transporte da quantidade necessária, converse com o profissional responsável pelo tratamento para planejar uma alternativa antes da viagem. A prescrição brasileira é útil para documentar o uso, e a autorização de entrada segue as regras do país."
+        ]
+      },
+      {
+        "heading": "Receita, embalagens e bagagem de mão",
+        "paragraphs": [
+          "O Ministério da Saúde orienta a levar a prescrição e a quantidade necessária para a duração da viagem. Combine essa quantidade com o profissional responsável e respeite os limites do itinerário. O CDC recomenda manter os medicamentos nas embalagens originais identificadas, o que ajuda a relacionar o conteúdo à prescrição.",
+          "Se for necessário apresentar uma carta médica, pergunte se as autoridades exigem um idioma específico ou outros dados. O modelo do CDC é uma referência para conversar com o profissional. Para líquidos, dispositivos ou medicamentos com requisitos de temperatura, confira também as regras da companhia aérea e do aeroporto. Vale organizar os documentos de forma que você possa apresentá-los na inspeção sem abrir a mala inteira."
+        ]
+      },
+      {
+        "heading": "O que combinar caso precise repor um medicamento",
+        "paragraphs": [
+          "Imagine uma viagem de 40 dias que acaba estendida por mais duas semanas. Antes de sair, descubra como localizar atendimento local e se será necessário obter uma prescrição no destino para repor o medicamento. Uma marca conhecida no Brasil pode ter outro nome ou estar indisponível em outro país. Leve os dados do princípio ativo e da apresentação para conversar com o profissional que atender você.",
+          "Se houver necessidade de substituição, peça orientação clínica local e avise quem acompanha o tratamento no Brasil. Planeje esse contato enquanto ainda tem acesso à quantidade que levou. Uma cópia dos dados de contato e documentos, guardada de forma segura, facilita a comunicação em caso de perda de acesso ao celular."
+        ]
+      },
+      {
+        "heading": "Onde a cobertura internacional entra nessa conversa",
+        "paragraphs": [
+          "O planejamento da bagagem e o acesso a atendimento no exterior exigem respostas diferentes. Consulte as condições da sua apólice para entender a área geográfica, o canal de assistência e as regras aplicáveis a uma consulta de rotina, a uma urgência ou a uma despesa de farmácia. Pergunte se há rede, autorização prévia ou eventual reembolso para a situação específica.",
+          "Se você viaja com frequência ou costuma passar temporadas fora, leve à conversa seus destinos, o tempo de permanência e o tipo de acompanhamento de que precisa. Esses dados ajudam a avaliar se a estrutura atual é adequada e quais perguntas precisam de resposta antes de comparar alternativas."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "A receita do Brasil basta para embarcar com qualquer medicamento?",
+        "answer": "Confira as exigências de cada país do itinerário. A autoridade local pode exigir autorização, documentos específicos ou uma quantidade máxima para uso pessoal."
+      },
+      {
+        "question": "Como descubro se consigo repor meu medicamento no destino?",
+        "answer": "Com o nome do princípio ativo e a apresentação, procure orientação de uma autoridade de saúde ou de um serviço de saúde local. Antes de mudar o tratamento, converse com o profissional responsável."
+      }
+    ],
+    "keywords": [
+      "remédios de uso contínuo no exterior",
+      "viajar com medicamentos",
+      "receita médica para viagem internacional",
+      "levar remédio na bagagem",
+      "continuidade de tratamento no exterior"
+    ],
+    "hashtags": [
+      "#SaudeInternacional",
+      "#SaudeEmViagem",
+      "#PlanejamentoDeViagem"
+    ],
+    "sources": [
+      {
+        "label": "Ministério da Saúde · Saúde do Viajante",
+        "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-do-viajante"
+      },
+      {
+        "label": "CDC Yellow Book · Orientações sobre medicamentos restritos em viagens",
+        "url": "https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/traveling-with-prohibited-or-restricted-medications.html"
+      },
+      {
+        "label": "CDC Yellow Book · Modelos de carta médica para viagem",
+        "url": "https://www.cdc.gov/yellow-book/hcp/template-letters/index.html"
+      }
+    ],
+    "related": [
+      {
+        "label": "Como organizar os documentos da apólice internacional",
+        "url": "https://www.saudeinternacional.com.br/blog/documentos-apolice-saude-internacional-organizacao-familiar/"
+      },
+      {
+        "label": "Como funciona a cobertura de um seguro saúde internacional fora do Brasil",
+        "url": "https://www.saudeinternacional.com.br/blog/seguro-saude-internacional-fora-do-brasil/"
+      },
+      {
+        "label": "Mapeie seu cenário com a Saúde Internacional",
+        "url": "https://www.saudeinternacional.com.br/#cotacao"
+      }
+    ],
+    "publishedAt": "2026-12-02T12:41:25.144Z"
+  },
+  {
     "slug": "documentos-apolice-saude-internacional-organizacao-familiar",
     "title": "Seguro saúde internacional: organize os documentos que a família precisa encontrar",
     "description": "Apólice, cartão, contatos e versões: organize um arquivo familiar para consultar o seguro saúde internacional com clareza e preservar dados pessoais.",
