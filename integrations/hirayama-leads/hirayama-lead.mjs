@@ -9,9 +9,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const KEY = /^[a-zA-Z0-9_-]{1,64}$/;
 const LIMIT = 24 * 1024;
 
-const respond = (status, ok = false) => Response.json(
+const respond = (status, ok = false, retryAfter) => Response.json(
   ok ? { accepted: true } : { accepted: false },
-  { status, headers: { "Cache-Control": "no-store" } }
+  { status, headers: { "Cache-Control": "no-store", ...(retryAfter ? { "Retry-After": String(retryAfter) } : {}) } }
 );
 
 async function readSmallJson(request) {
@@ -86,6 +86,11 @@ export function createPilotHandler({ hubOrigin, siteToken, fetchImpl = fetch } =
         signal: AbortSignal.timeout(6000),
         cache: "no-store"
       });
+      if (result.status === 429) {
+        const header = result.headers.get("retry-after") ?? "";
+        const seconds = /^\d{1,3}$/.test(header) ? Math.max(1, Math.min(300, Number(header))) : 10;
+        return respond(429, false, seconds);
+      }
       // The hub must confirm persistence; never accept HTML or echo upstream data.
       if (!result.ok || !(result.headers.get("content-type") ?? "").startsWith("application/json")) {
         return respond(503);
