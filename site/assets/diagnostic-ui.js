@@ -3,6 +3,7 @@ import {
   evaluateDiagnostic,
   getShareableAnswers
 } from "/assets/diagnostic-engine.js";
+import { createQuoteSubmitter } from "/assets/quote-submission.js";
 
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
@@ -43,6 +44,7 @@ const summaryField = quoteForm.querySelector("[data-summary-field]");
 const resultField = quoteForm.querySelector("[data-result-field]");
 const reasonsField = quoteForm.querySelector("[data-reasons-field]");
 const answersField = quoteForm.querySelector("[data-answers-field]");
+const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
 
 let questionIndex = -1;
 let answers = Array(diagnosticQuestions.length).fill(null);
@@ -354,8 +356,9 @@ window.addEventListener("keydown", (event) => {
 
 quoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const contactData = new FormData(quoteForm);
   const submitButton = quoteForm.querySelector("button[type='submit']");
+  if (submitButton.disabled) return;
+  const contactData = new FormData(quoteForm);
   const shareableAnswers = getShareableAnswers(answers);
   const message = [
     "Olá, concluí o diagnóstico e gostaria de solicitar uma cotação.",
@@ -381,12 +384,7 @@ quoteForm.addEventListener("submit", async (event) => {
   submitButton.textContent = "Enviando...";
 
   try {
-    const response = await fetch(quoteForm.action, {
-      method: "POST",
-      body: new FormData(quoteForm),
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) throw new Error("Formspree request failed");
+    await submitQuote(new FormData(quoteForm));
 
     pushDataLayer({
       event: "generate_lead",
@@ -407,6 +405,7 @@ quoteForm.addEventListener("submit", async (event) => {
 
 const directQuoteModal = document.querySelector("[data-direct-quote-modal]");
 const directQuoteForm = directQuoteModal.querySelector("[data-direct-quote-form]");
+const submitDirectQuote = createQuoteSubmitter("cotacao_direta_saude_internacional");
 const directQuoteOpeners = document.querySelectorAll("[data-direct-quote-open]");
 const directQuoteClosers = directQuoteModal.querySelectorAll("[data-direct-quote-close]");
 const directQuoteSteps = [...directQuoteModal.querySelectorAll("[data-direct-quote-step]")];
@@ -556,7 +555,8 @@ directQuoteClosers.forEach((closer) => {
 
 directQuoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!validateDirectStep()) return;
+  const submitButton = directQuoteForm.querySelector("button[type='submit']");
+  if (submitButton.disabled || !validateDirectStep()) return;
   const data = new FormData(directQuoteForm);
   const message = [
     "Olá, gostaria de solicitar uma cotação de saúde internacional.",
@@ -575,17 +575,11 @@ directQuoteForm.addEventListener("submit", async (event) => {
   ].join("\n");
   directSummaryField.value = message;
 
-  const submitButton = directQuoteForm.querySelector("button[type='submit']");
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 
   try {
-    const response = await fetch(directQuoteForm.action, {
-      method: "POST",
-      body: new FormData(directQuoteForm),
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) throw new Error("Formspree request failed");
+    await submitDirectQuote(new FormData(directQuoteForm));
 
     pushDataLayer({
       event: "generate_lead",
