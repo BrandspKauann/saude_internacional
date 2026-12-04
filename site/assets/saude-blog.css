@@ -1,3 +1,6 @@
+@import url("./editorial-theme.css");
+
+@layer legacy {
 :root {
   --navy: #06243f;
   --navy-2: #0b385f;
@@ -994,4 +997,5 @@ img {
     grid-template-columns: 1fr;
   }
 
+}
 }

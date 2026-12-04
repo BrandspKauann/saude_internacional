@@ -11,8 +11,8 @@ test('home aligns search snippet, H1 and quote action without changing lead deli
   assert.match(html, /Solicitar minha cotação/);
   assert.match(html, /id="comparar-planos"/);
   assert.match(html, /href="https:\/\/www\.saudeinternacional\.com\.br\/"/);
-  assert.match(html, /action="https:\/\/gestao-sites-two\.vercel\.app\/api\/leads\/forms\/saude-internacional\?formId=cotacao_direta_saude_internacional"/);
-  assert.match(html, /action="https:\/\/gestao-sites-two\.vercel\.app\/api\/leads\/forms\/saude-internacional\?formId=cotacao_saude_internacional"/);
+  assert.match(html, /action="\/api\/cotacao\?formId=cotacao_direta_saude_internacional"/);
+  assert.match(html, /action="\/api\/cotacao\?formId=cotacao_saude_internacional"/);
   assert.match(diagnosticUi, /generate_lead/);
   assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
 });
@@ -32,4 +32,13 @@ test('home keeps diagnosis and direct quote as separate conversion paths', () =>
   assert.match(html, /name="nome"/);
   assert.match(html, /name="whatsapp"/);
   assert.match(html, /name="email"/);
+});
+
+test('the homepage uses the editorial visual with a single brand in its primary content', () => {
+  assert.match(html, /editorial-theme\.css/);
+  assert.match(html, /editorial-casal\.webp/);
+  assert.match(html, /editorial-terminal\.webp/);
+  assert.match(html, /class="process-band"/);
+  assert.match(html, /Faça seu diagnóstico gratuito/);
+  assert.doesNotMatch(html.match(/<h1[^>]*>.*?<\/h1>/)[0], /saúde internacional/i);
 });
