@@ -27,8 +27,8 @@ test("uses the Hub and preserves the same submission ID after a network error", 
   });
 
   await assert.rejects(submit(makeForm()), /interrupted/);
-  await submit(makeForm());
-  await submit(makeForm());
+  assert.equal(await submit(makeForm()), "1");
+  assert.equal(await submit(makeForm()), "2");
 
   assert.deepEqual(attempts.map(({ submissionId }) => submissionId), ["1", "1", "2"]);
   assert.equal(attempts[0].formId, "cotacao_direta_saude_internacional");

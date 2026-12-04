@@ -3,7 +3,7 @@ import {
   evaluateDiagnostic,
   getShareableAnswers
 } from "/assets/diagnostic-engine.js";
-import { createQuoteSubmitter } from "/assets/quote-submission.js?v=cotacao-20261204";
+import { createQuoteSubmitter } from "/assets/quote-submission.js?v=protocolo-20261204";
 
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
@@ -42,6 +42,31 @@ const contactBack = quoteForm.querySelector("[data-contact-back]");
 const resultSummary = quoteForm.querySelector("[data-result-summary]");
 const answersField = quoteForm.querySelector("[data-answers-field]");
 const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
+
+const quoteReceipt = document.querySelector("[data-quote-receipt]");
+const quoteReference = quoteReceipt.querySelector("[data-quote-reference]");
+const quoteWhatsApp = quoteReceipt.querySelector("[data-quote-receipt-whatsapp]");
+
+quoteReceipt.querySelector("[data-quote-receipt-close]").addEventListener("click", () => {
+  if (typeof quoteReceipt.close === "function") quoteReceipt.close();
+  else quoteReceipt.removeAttribute("open");
+});
+
+const showQuoteReceipt = (submissionId, message) => {
+  quoteReference.textContent = submissionId;
+  quoteWhatsApp.href = "https://wa.me/5511938020789?text=" + encodeURIComponent(message);
+  if (typeof quoteReceipt.showModal === "function") quoteReceipt.showModal();
+  else quoteReceipt.setAttribute("open", "");
+};
+
+const showQuoteError = (error) => {
+  const messages = {
+    invalid_contact: "Confira o e-mail e o número de WhatsApp, incluindo o DDD, e envie novamente.",
+    rate_limited: "Aguarde alguns instantes antes de tentar enviar novamente.",
+    temporarily_unavailable: "O formulário está indisponível no momento. Seus dados continuam preenchidos. Tente novamente em instantes."
+  };
+  alert(Object.hasOwn(messages, error?.cause) ? messages[error.cause] : "Não foi possível confirmar o envio. Seus dados continuam preenchidos para tentar novamente.");
+};
 
 let questionIndex = -1;
 let answers = Array(diagnosticQuestions.length).fill(null);
@@ -374,24 +399,26 @@ quoteForm.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 
+  let submissionId;
   try {
-    await submitQuote(new FormData(quoteForm));
-
-    pushDataLayer({
-      event: "generate_lead",
-      form_id: "cotacao_saude_internacional",
-      form_name: "Cotação Saúde Internacional",
-      diagnostic_profile: diagnosticResult?.key || "nao_identificado",
-      service: "saude_internacional"
-    });
-    window.open(`https://wa.me/5511938020789?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-    setQuoteModal(false);
-  } catch {
-    alert("Não foi possível enviar o formulário agora. Tente novamente ou fale pelo WhatsApp.");
+    submissionId = await submitQuote(new FormData(quoteForm));
+  } catch (error) {
+    showQuoteError(error);
+    return;
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Solicitar cotação";
   }
+
+  setQuoteModal(false);
+  showQuoteReceipt(submissionId, message);
+  pushDataLayer({
+    event: "generate_lead",
+    form_id: "cotacao_saude_internacional",
+    form_name: "Cotação Saúde Internacional",
+    diagnostic_profile: diagnosticResult?.key || "nao_identificado",
+    service: "saude_internacional"
+  });
 });
 
 const directQuoteModal = document.querySelector("[data-direct-quote-modal]");
@@ -565,23 +592,25 @@ directQuoteForm.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 
+  let submissionId;
   try {
-    await submitDirectQuote(new FormData(directQuoteForm));
-
-    pushDataLayer({
-      event: "generate_lead",
-      form_id: "cotacao_direta_saude_internacional",
-      form_name: "Cotação Direta Saúde Internacional",
-      service: "saude_internacional"
-    });
-    window.open(`https://wa.me/5511938020789?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-    setDirectQuoteModal(false);
-  } catch {
-    alert("Não foi possível enviar o formulário agora. Tente novamente ou fale pelo WhatsApp.");
+    submissionId = await submitDirectQuote(new FormData(directQuoteForm));
+  } catch (error) {
+    showQuoteError(error);
+    return;
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Solicitar minha cotação";
   }
+
+  setDirectQuoteModal(false);
+  showQuoteReceipt(submissionId, message);
+  pushDataLayer({
+    event: "generate_lead",
+    form_id: "cotacao_direta_saude_internacional",
+    form_name: "Cotação Direta Saúde Internacional",
+    service: "saude_internacional"
+  });
 });
 
 const openQuoteFromHash = () => {

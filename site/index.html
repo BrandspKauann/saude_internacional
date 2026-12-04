@@ -3080,6 +3080,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .direct-quote-options, .direct-quote-fields, .direct-quote-summary { grid-template-columns: 1fr; }
         .direct-quote-fields .field-wide { grid-column: auto; }
       }
+      .quote-receipt { width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: clamp(20px, 5vw, 32px); border: 0; border-radius: 14px; color: var(--navy); background: var(--white); box-shadow: 0 20px 60px rgba(6, 36, 63, .25); }
+      .quote-receipt::backdrop { background: rgba(6, 36, 63, .6); }
+      .quote-receipt h2 { margin: 0 0 8px; font-size: 1.6rem; }
+      .quote-receipt p { margin: 0 0 14px; }
+      .quote-receipt code { overflow-wrap: anywhere; }
+      .quote-receipt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
     </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></head>
   <body><!-- Google Tag Manager (noscript) -->
@@ -3731,6 +3737,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
 
-    <script type="module" src="/assets/diagnostic-ui.js?v=cotacao-20261204"></script>
+    <dialog class="quote-receipt" data-quote-receipt aria-labelledby="quote-receipt-title">
+      <h2 id="quote-receipt-title">Cotação recebida</h2>
+      <p>Registramos seu formulário. Nossa equipe poderá entrar em contato pelos dados informados.</p>
+      <p>Protocolo <code data-quote-reference></code></p>
+      <div class="quote-receipt-actions">
+        <button class="btn btn-gold" type="button" data-quote-receipt-close>Fechar</button>
+        <a class="quote-back-button" data-quote-receipt-whatsapp target="_blank" rel="noopener noreferrer">Continuar no WhatsApp</a>
+      </div>
+    </dialog>
+
+    <script type="module" src="/assets/diagnostic-ui.js?v=protocolo-20261204"></script>
   </body>
 </html>

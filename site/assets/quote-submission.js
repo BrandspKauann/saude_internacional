@@ -41,10 +41,13 @@ export const createQuoteSubmitter = (
       body: JSON.stringify({ formId, submissionId: attempt.submissionId, fields })
     });
 
-    if (!response.ok || (await response.json())?.accepted !== true) {
-      throw new Error("Quote submission was not confirmed.");
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.accepted !== true) {
+      throw new Error("Quote submission was not confirmed.", { cause: result?.error });
     }
 
+    const { submissionId } = attempt;
     attempt = undefined;
+    return submissionId;
   };
 };
