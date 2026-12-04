@@ -455,11 +455,11 @@ const setDirectStage = (stage) => {
   });
 };
 
-const validateDirectStep = () => {
-  const fields = [...directQuoteSteps[directQuoteStep].querySelectorAll("input, select, textarea")]
-    .filter((field) => field.type !== "hidden");
-  return fields.every((field) => field.reportValidity());
-};
+const directFields = (step) => [...step.querySelectorAll("input, select, textarea")]
+  .filter((field) => field.willValidate);
+
+const validateDirectStep = () =>
+  directFields(directQuoteSteps[directQuoteStep]).every((field) => field.reportValidity());
 
 const renderDirectSummary = () => {
   const data = new FormData(directQuoteForm);
@@ -480,7 +480,7 @@ const renderDirectSummary = () => {
   });
 };
 
-const showDirectQuoteStep = (step, { track = false } = {}) => {
+const showDirectQuoteStep = (step, { track = false, focus = true } = {}) => {
   directQuoteStep = Math.max(0, Math.min(step, directQuoteSteps.length - 1));
   directQuoteSteps.forEach((screen, index) => { screen.hidden = index !== directQuoteStep; });
   const meta = directStepMeta[directQuoteStep];
@@ -492,7 +492,9 @@ const showDirectQuoteStep = (step, { track = false } = {}) => {
   setDirectStage(meta.stage);
   if (directQuoteStep === directQuoteSteps.length - 1) renderDirectSummary();
   directQuoteModal.querySelector(".direct-quote-main").scrollTo({ top: 0, behavior: "smooth" });
-  window.setTimeout(() => directQuoteSteps[directQuoteStep].querySelector("button, input, select, textarea")?.focus({ preventScroll: true }), 80);
+  if (focus) {
+    window.setTimeout(() => directQuoteSteps[directQuoteStep].querySelector("button, input, select, textarea")?.focus({ preventScroll: true }), 80);
+  }
 
   if (track) {
     pushDataLayer({
@@ -543,12 +545,12 @@ directAudienceOptions.forEach((option) => {
   });
 });
 
-directNextButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    if (!validateDirectStep()) return;
-    showDirectQuoteStep(directQuoteStep + 1, { track: true });
-  });
-});
+const advanceDirectQuote = () => {
+  if (!directAudienceField.value || !validateDirectStep()) return;
+  showDirectQuoteStep(directQuoteStep + 1, { track: true });
+};
+
+directNextButtons.forEach((button) => button.addEventListener("click", advanceDirectQuote));
 
 directBackButtons.forEach((button) => {
   button.addEventListener("click", () => showDirectQuoteStep(directQuoteStep - 1));
@@ -566,10 +568,28 @@ directQuoteClosers.forEach((closer) => {
   closer.addEventListener("click", () => setDirectQuoteModal(false));
 });
 
+directQuoteForm.noValidate = true;
 directQuoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = directQuoteForm.querySelector("button[type='submit']");
-  if (submitButton.disabled || !validateDirectStep()) return;
+  if (submitButton.disabled) return;
+  if (directQuoteStep < directQuoteSteps.length - 1) {
+    advanceDirectQuote();
+    return;
+  }
+  if (!directAudienceField.value) {
+    showDirectQuoteStep(0);
+    return;
+  }
+  const invalidStep = directQuoteSteps.findIndex((step) =>
+    directFields(step).some((field) => !field.validity.valid)
+  );
+  if (invalidStep !== -1) {
+    if (invalidStep !== directQuoteStep) showDirectQuoteStep(invalidStep, { focus: false });
+    validateDirectStep();
+    return;
+  }
+
   const data = new FormData(directQuoteForm);
   const message = [
     "Olá, gostaria de solicitar uma cotação de saúde internacional.",
