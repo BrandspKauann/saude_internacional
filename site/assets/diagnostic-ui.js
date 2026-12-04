@@ -44,7 +44,6 @@ const answersField = quoteForm.querySelector("[data-answers-field]");
 const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
 
 const quoteReceipt = document.querySelector("[data-quote-receipt]");
-const quoteReference = quoteReceipt.querySelector("[data-quote-reference]");
 const quoteWhatsApp = quoteReceipt.querySelector("[data-quote-receipt-whatsapp]");
 
 quoteReceipt.querySelector("[data-quote-receipt-close]").addEventListener("click", () => {
@@ -52,8 +51,7 @@ quoteReceipt.querySelector("[data-quote-receipt-close]").addEventListener("click
   else quoteReceipt.removeAttribute("open");
 });
 
-const showQuoteReceipt = (submissionId, message) => {
-  quoteReference.textContent = submissionId;
+const showQuoteReceipt = (message) => {
   quoteWhatsApp.href = "https://wa.me/5511938020789?text=" + encodeURIComponent(message);
   if (typeof quoteReceipt.showModal === "function") quoteReceipt.showModal();
   else quoteReceipt.setAttribute("open", "");
@@ -65,7 +63,7 @@ const showQuoteError = (error) => {
     rate_limited: "Aguarde alguns instantes antes de tentar enviar novamente.",
     temporarily_unavailable: "O formulário está indisponível no momento. Seus dados continuam preenchidos. Tente novamente em instantes."
   };
-  alert(Object.hasOwn(messages, error?.cause) ? messages[error.cause] : "Não foi possível confirmar o envio. Seus dados continuam preenchidos para tentar novamente.");
+  alert(Object.hasOwn(messages, error?.cause) ? messages[error.cause] : "Não foi possível enviar sua cotação. Seus dados continuam preenchidos para tentar novamente.");
 };
 
 let questionIndex = -1;
@@ -399,9 +397,8 @@ quoteForm.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 
-  let submissionId;
   try {
-    submissionId = await submitQuote(new FormData(quoteForm));
+    await submitQuote(new FormData(quoteForm));
   } catch (error) {
     showQuoteError(error);
     return;
@@ -411,7 +408,7 @@ quoteForm.addEventListener("submit", async (event) => {
   }
 
   setQuoteModal(false);
-  showQuoteReceipt(submissionId, message);
+  showQuoteReceipt(message);
   pushDataLayer({
     event: "generate_lead",
     form_id: "cotacao_saude_internacional",
@@ -592,9 +589,8 @@ directQuoteForm.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 
-  let submissionId;
   try {
-    submissionId = await submitDirectQuote(new FormData(directQuoteForm));
+    await submitDirectQuote(new FormData(directQuoteForm));
   } catch (error) {
     showQuoteError(error);
     return;
@@ -604,7 +600,7 @@ directQuoteForm.addEventListener("submit", async (event) => {
   }
 
   setDirectQuoteModal(false);
-  showQuoteReceipt(submissionId, message);
+  showQuoteReceipt(message);
   pushDataLayer({
     event: "generate_lead",
     form_id: "cotacao_direta_saude_internacional",
