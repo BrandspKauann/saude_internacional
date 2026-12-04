@@ -3,7 +3,7 @@ import {
   evaluateDiagnostic,
   getShareableAnswers
 } from "/assets/diagnostic-engine.js";
-import { createQuoteSubmitter } from "/assets/quote-submission.js?v=hub-leads-20261204-2";
+import { createQuoteSubmitter } from "/assets/quote-submission.js?v=cotacao-20261204";
 
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");

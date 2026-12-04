@@ -1,4 +1,4 @@
-const intakeUrl = "https://gestao-sites-two.vercel.app/api/leads/forms/saude-internacional";
+const intakeUrl = "/api/cotacao";
 const campaignFields = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
 export function quoteAttribution(page, referrer) {

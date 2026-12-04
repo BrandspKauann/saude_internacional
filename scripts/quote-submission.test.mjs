@@ -19,7 +19,7 @@ test("uses the Hub and preserves the same submission ID after a network error", 
     makeId: () => String(++nextId),
     request: async (url, options) => {
       attempts.push(JSON.parse(options.body));
-      assert.equal(url, "https://gestao-sites-two.vercel.app/api/leads/forms/saude-internacional");
+      assert.equal(url, "/api/cotacao");
       assert.equal(options.method, "POST");
       if (attempts.length === 1) throw new Error("Connection interrupted.");
       return Response.json({ accepted: true });
