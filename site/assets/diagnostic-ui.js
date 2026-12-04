@@ -40,9 +40,6 @@ const resultCta = quoteForm.querySelector("[data-result-cta]");
 const contactScreen = quoteForm.querySelector("[data-diagnostic-contact]");
 const contactBack = quoteForm.querySelector("[data-contact-back]");
 const resultSummary = quoteForm.querySelector("[data-result-summary]");
-const summaryField = quoteForm.querySelector("[data-summary-field]");
-const resultField = quoteForm.querySelector("[data-result-field]");
-const reasonsField = quoteForm.querySelector("[data-reasons-field]");
 const answersField = quoteForm.querySelector("[data-answers-field]");
 const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
 
@@ -120,9 +117,6 @@ const showIntro = () => {
   answers = Array(diagnosticQuestions.length).fill(null);
   diagnosticResult = null;
   quoteForm.reset();
-  summaryField.value = "";
-  resultField.value = "";
-  reasonsField.value = "";
   answersField.value = "";
   diagnosticIntro.hidden = false;
   quoteProgress.hidden = true;
@@ -248,8 +242,6 @@ const showResult = ({ track = true } = {}) => {
     .map(({ question, answer }) => `${question}: ${answer}`)
     .join("\n");
 
-  resultField.value = `${diagnosticResult.tag} — ${diagnosticResult.title}`;
-  reasonsField.value = diagnosticResult.reasons.join(" | ");
   answersField.value = answerSummary;
   resultTag.textContent = diagnosticResult.tag;
   resultTitle.textContent = diagnosticResult.title;
@@ -379,7 +371,6 @@ quoteForm.addEventListener("submit", async (event) => {
     `Plano ou seguro atual: ${contactData.get("plano_atual") || ""}`
   ].filter(Boolean).join("\n");
 
-  summaryField.value = message;
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 
@@ -416,7 +407,6 @@ const directProgressCount = directQuoteModal.querySelector("[data-direct-progres
 const directProgressTrack = directQuoteModal.querySelector(".quote-progress");
 const directAudienceField = directQuoteModal.querySelector("[data-direct-audience-field]");
 const directAudienceOptions = [...directQuoteModal.querySelectorAll("[data-direct-choice]")];
-const directSummaryField = directQuoteModal.querySelector("[data-direct-summary-field]");
 const directSummary = directQuoteModal.querySelector("[data-direct-quote-summary]");
 const directNextButtons = [...directQuoteModal.querySelectorAll("[data-direct-next]")];
 const directBackButtons = [...directQuoteModal.querySelectorAll("[data-direct-back]")];
@@ -496,7 +486,6 @@ const resetDirectQuote = () => {
   directAdvanceTimer = null;
   directQuoteForm.reset();
   directAudienceField.value = "";
-  directSummaryField.value = "";
   directAudienceOptions.forEach((option) => option.classList.remove("selected"));
   showDirectQuoteStep(0);
 };
@@ -573,8 +562,6 @@ directQuoteForm.addEventListener("submit", async (event) => {
     `WhatsApp: ${data.get("whatsapp") || ""}`,
     `E-mail: ${data.get("email") || ""}`
   ].join("\n");
-  directSummaryField.value = message;
-
   submitButton.disabled = true;
   submitButton.textContent = "Enviando...";
 

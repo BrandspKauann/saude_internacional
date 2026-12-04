@@ -11,7 +11,8 @@ test('home aligns search snippet, H1 and quote action without changing lead deli
   assert.match(html, /Solicitar minha cotação/);
   assert.match(html, /id="comparar-planos"/);
   assert.match(html, /href="https:\/\/www\.saudeinternacional\.com\.br\/"/);
-  assert.match(html, /action="https:\/\/formspree\.io\/f\/xvznbqab"/);
+  assert.match(html, /action="https:\/\/gestao-sites-two\.vercel\.app\/api\/leads\/forms\/saude-internacional\?formId=cotacao_direta_saude_internacional"/);
+  assert.match(html, /action="https:\/\/gestao-sites-two\.vercel\.app\/api\/leads\/forms\/saude-internacional\?formId=cotacao_saude_internacional"/);
   assert.match(diagnosticUi, /generate_lead/);
   assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
 });
@@ -23,8 +24,8 @@ test('new editorial links resolve to existing static articles', async () => {
 });
 
 test('home keeps diagnosis and direct quote as separate conversion paths', () => {
-  assert.match(html, /Faça o seu diagnóstico gratuito/);
-  assert.match(html, /data-direct-quote-open[^>]*>[\s\S]*Solicite sua cotação/);
+  assert.match(html, /href="#cotacao" data-quote-open/);
+  assert.match(html, /href="#solicitar-cotacao" data-direct-quote-open/);
   assert.match(html, /id="solicitar-cotacao"/);
   assert.match(html, /name="idades_participantes"/);
   assert.match(html, /name="uso_cobertura"/);
