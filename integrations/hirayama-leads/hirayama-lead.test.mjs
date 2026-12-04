@@ -49,3 +49,12 @@ test("does not mark the form successful unless persistence is confirmed", async 
     assert.equal((await handler(req())).status, 503);
   }
 });
+
+test("preserves temporary rate limit and retry window without exposing upstream details", async () => {
+  const handler = createPilotHandler({ ...config, fetchImpl: async () =>
+    Response.json({ internal: "not for clients" }, { status: 429, headers: { "retry-after": "11" } }) });
+  const result = await handler(req());
+  assert.equal(result.status, 429);
+  assert.equal(result.headers.get("retry-after"), "11");
+  assert.deepEqual(await result.json(), { accepted: false });
+});
