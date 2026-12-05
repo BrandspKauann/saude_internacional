@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
@@ -7,8 +7,15 @@ const origin = process.env.PREVIEW_ORIGIN || "http://localhost:4177";
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const screenshots = process.env.SCREENSHOT_DIR;
 if (screenshots) await mkdir(screenshots, { recursive: true });
+const blog = new URL("../site/blog/", import.meta.url);
 
 try {
+  const articleDirs = (await readdir(blog, { withFileTypes: true })).filter((entry) => entry.isDirectory());
+  for (const { name } of articleDirs) {
+    const markup = await readFile(new URL(`${name}/index.html`, blog), "utf8");
+    assert.match(markup, /class="ed-article-mast"/, name);
+  }
+  console.log(`${articleDirs.length} article pages use the new masthead`);
   for (const width of [1440, 1200, 820, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const errors = [];
@@ -24,6 +31,12 @@ try {
     assert.ok(await page.locator(".topbar .btn-phone").first().isVisible());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.locator(".topbar .nav").evaluate((nav) => nav.scrollWidth <= nav.clientWidth + 1));
+    await page.locator("#temas summary").nth(1).click();
+    assert.ok(await page.locator("#temas details").nth(1).evaluate((details) => details.open));
+    for (const id of ["comparar-planos", "inteligencia", "temas", "consultoria", "sobre", "blog", "contato"]) {
+      assert.ok(await page.locator(`#${id} h2`).isVisible());
+    }
+    await page.evaluate(() => scrollTo(0, 0));
     if (screenshots && [1200, 390].includes(width)) {
       const height = Math.ceil(await page.locator(".benefits-scene").evaluate((element) => element.getBoundingClientRect().bottom));
       await page.screenshot({ path: path.join(screenshots, `home-${width}.png`), fullPage: true, clip: { x: 0, y: 0, width, height } });
@@ -72,11 +85,19 @@ try {
       assert.equal(submissions[1].formId, "cotacao_direta_saude_internacional");
       assert.equal(submissions[1].fields.idades_participantes, "42");
       assert.equal(await page.evaluate(() => window.dataLayer.filter((item) => item.event === "generate_lead").length), 2);
+      await page.locator("[data-quote-receipt-close]").click();
     } else {
       await page.getByRole("button", { name: "Fechar solicitação de cotação" }).click();
     }
 
-    for (const route of ["/blog/", "/blog/diferenca-entre-rede-direta-e-reembolso/", "/inteligencia/holding-familiar-e-saude/", "/links/"]) {
+    if (screenshots && [1200, 390].includes(width)) {
+      for (const id of ["comparar-planos", "inteligencia", "temas", "sobre", "contato"]) {
+        const section = page.locator(`#${id}`);
+        await section.scrollIntoViewIfNeeded();
+        await section.screenshot({ path: path.join(screenshots, `${id}-${width}.png`) });
+      }
+    }
+    for (const route of ["/blog/", "/blog/diferenca-entre-rede-direta-e-reembolso/", "/blog/autorizacao-previa-internacao-seguro-saude-internacional/", "/inteligencia/holding-familiar-e-saude/", "/links/"]) {
       assert.equal((await page.goto(origin + route)).status(), 200);
       assert.ok(await page.locator("h1").first().isVisible());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow: ${route} at ${width}`);
@@ -86,9 +107,35 @@ try {
         if (width <= 1020) {
           await page.locator(".editorial-menu summary").click();
           assert.ok(await page.locator(".editorial-menu nav a[href='/#sobre']").isVisible());
+          await page.locator(".editorial-menu summary").click();
         }
       }
-      if (screenshots && width === 1200 && route === "/blog/") await page.screenshot({ path: path.join(screenshots, "blog.png") });
+      if (route === "/links/") assert.ok(await page.locator(".profile .avatar img").isVisible());
+      else if (route === "/blog/") {
+        const cards = page.locator(".post-card:visible");
+        const all = await cards.count();
+        await page.getByRole("searchbox").fill("franquia");
+        const filtered = await cards.count();
+        assert.ok(filtered > 0 && filtered < all);
+        await page.getByRole("searchbox").fill("qzxqzx");
+        assert.equal(await cards.count(), 0);
+        assert.ok(await page.getByText("Nenhum artigo encontrado.").isVisible());
+        await page.getByRole("searchbox").fill("");
+        assert.equal(await cards.count(), all);
+        const topics = page.getByRole("combobox", { name: "Tema", exact: true });
+        await topics.selectOption({ index: 1 });
+        assert.ok((await cards.count()) < all);
+        await topics.selectOption("");
+      } else {
+        assert.ok(await page.locator(".ed-toc").isVisible());
+        await page.locator(".ed-toc a").nth(1).click();
+        assert.equal(new URL(page.url()).hash, "#leitura-2");
+        await page.evaluate(() => scrollTo(0, 0));
+      }
+      if (screenshots && [1200, 390].includes(width) && !route.includes("autorizacao-previa")) {
+        const name = route === "/blog/" ? "biblioteca" : route.includes("/inteligencia/") ? "guia" : route === "/links/" ? "links" : "artigo";
+        await page.screenshot({ path: path.join(screenshots, `${name}-${width}.png`) });
+      }
     }
     assert.deepEqual(errors, []);
     await page.close();

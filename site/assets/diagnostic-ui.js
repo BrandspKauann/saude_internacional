@@ -13,7 +13,6 @@ const quoteModal = document.querySelector("[data-quote-modal]");
 const quoteForm = document.querySelector("[data-quote-form]");
 const quoteOpeners = document.querySelectorAll("[data-quote-open]");
 const quoteClosers = document.querySelectorAll("[data-quote-close]");
-const diagnosticBar = document.querySelector("[data-diagnostic-bar]");
 const diagnosticMain = quoteModal.querySelector(".diagnostic-main");
 const diagnosticIntro = quoteModal.querySelector("[data-diagnostic-intro]");
 const diagnosticStart = quoteModal.querySelector("[data-diagnostic-start]");
@@ -94,9 +93,6 @@ mobilePanel.querySelectorAll("a").forEach((link) => {
 
 const onScroll = () => {
   header.classList.toggle("is-scrolled", window.scrollY > 16);
-  const shouldShowDiagnostic = window.scrollY > Math.min(window.innerHeight * 0.75, 720);
-  diagnosticBar.classList.toggle("visible", shouldShowDiagnostic);
-  diagnosticBar.setAttribute("aria-hidden", String(!shouldShowDiagnostic));
 };
 
 window.addEventListener("scroll", onScroll, { passive: true });
