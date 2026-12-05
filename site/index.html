@@ -763,7 +763,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         align-items: center;
         justify-content: center;
         gap: 12px;
-        margin-bottom: 20px;
+        margin-bottom: 6px;
         color: var(--navy);
         font-size: 0.95rem;
         font-weight: 860;
@@ -773,9 +773,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .strip-title::before,
       .strip-title::after {
         content: "";
-        width: min(120px, 18vw);
+        flex: 0 1 min(120px, 13vw);
         height: 1px;
         background: var(--line);
+      }
+
+      .hospital-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      .hospital-motion {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        margin: 12px auto;
+        padding: 5px;
+        color: var(--navy);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+
+      .hospital-motion input {
+        margin: 0;
+        accent-color: var(--teal);
       }
 
       .marquee {
@@ -791,8 +816,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .marquee-group {
         display: flex;
         align-items: center;
+        justify-content: space-evenly;
+        flex: none;
+        min-width: 100vw;
         gap: 12px;
-        padding-right: 12px;
+        margin: 0;
+        padding: 0 12px;
+        list-style: none;
+      }
+
+      .hospital-strip:has(.hospital-motion input:checked) .marquee {
+        animation: none;
+        width: 100%;
+      }
+
+      .hospital-strip:has(.hospital-motion input:checked) .marquee-group {
+        min-width: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hospital-strip:has(.hospital-motion input:checked) .marquee-group[aria-hidden] {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hospital-motion,
+        .marquee-group[aria-hidden] { display: none; }
+        .hospital-strip .marquee { animation: none !important; width: 100%; margin-top: 16px; }
+        .hospital-strip .marquee-group { min-width: 0; width: 100%; flex-wrap: wrap; justify-content: center; }
       }
 
       .hospital {
@@ -802,7 +855,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         min-height: 46px;
         padding: 0 18px;
         color: #223647;
-        background: #f7fbfd;
+        background: #faf9f6;
         border: 1px solid var(--line);
         border-radius: 8px;
         font-weight: 760;
@@ -3230,6 +3283,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </section>
 
+      <section class="hospital-strip" id="hospitais" aria-labelledby="hospital-title" aria-describedby="hospital-note">
+        <div class="shell">
+          <h2 class="strip-title" id="hospital-title">Hospitais para conferir na proposta</h2>
+          <p class="hospital-note" id="hospital-note">Exemplos, sem garantia de acesso. Rede, aceitação, carências e limites dependem do contrato.</p>
+        </div>
+        <label class="hospital-motion"><input type="checkbox" aria-controls="hospital-track" /> Mostrar lista sem movimento</label>
+        <div class="marquee" id="hospital-track">
+          <ul class="marquee-group" role="list">
+            <li class="hospital">Albert Einstein</li>
+            <li class="hospital">Sírio-Libanês</li>
+            <li class="hospital">Copa Star</li>
+            <li class="hospital">Mayo Clinic</li>
+            <li class="hospital">UHN</li>
+            <li class="hospital">Karolinska</li>
+            <li class="hospital">Cleveland Clinic</li>
+            <li class="hospital">Universitätsspital Zürich</li>
+            <li class="hospital">Hôpital Pitié-Salpêtrière</li>
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            <li class="hospital">Albert Einstein</li>
+            <li class="hospital">Sírio-Libanês</li>
+            <li class="hospital">Copa Star</li>
+            <li class="hospital">Mayo Clinic</li>
+            <li class="hospital">UHN</li>
+            <li class="hospital">Karolinska</li>
+            <li class="hospital">Cleveland Clinic</li>
+            <li class="hospital">Universitätsspital Zürich</li>
+            <li class="hospital">Hôpital Pitié-Salpêtrière</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="ed-band ed-compare" id="comparar-planos" aria-labelledby="comparar-title">
         <div class="shell ed-split">
           <div class="ed-copy">
@@ -3245,10 +3330,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><span>02</span><div><h3>Mensalidade e franquia</h3><p>Compare propostas para as mesmas idades e área de cobertura. Veja também o que pode sair do seu bolso quando usar o plano.</p><a href="/blog/quanto-custa-seguro-saude-internacional-cotacao/">O que muda o custo <span aria-hidden="true">→</span></a></div></li>
             <li><span>03</span><div><h3>Países e tempo de cobertura</h3><p>Uma viagem, uma estadia longa e uma mudança de país pedem análises diferentes.</p><a href="/blog/seguro-viagem-cartao-credito-saude-internacional-diferencas/">Comparar os tipos de cobertura <span aria-hidden="true">→</span></a></div></li>
           </ol>
-        </div>
-        <div class="shell ed-network">
-          <div><strong>Hospitais para conferir na proposta</strong><p>Exemplos, sem garantia de acesso. Rede, aceitação, carências e limites dependem do contrato.</p></div>
-          <ul><li>Albert Einstein</li><li>Sírio-Libanês</li><li>Copa Star</li><li>Mayo Clinic</li><li>UHN</li><li>Karolinska</li><li>Cleveland Clinic</li><li>Universitätsspital Zürich</li><li>Hôpital Pitié-Salpêtrière</li></ul>
         </div>
       </section>
 
