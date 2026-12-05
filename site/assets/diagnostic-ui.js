@@ -4,6 +4,7 @@ import {
   getShareableAnswers
 } from "/assets/diagnostic-engine.js";
 import { createQuoteSubmitter } from "/assets/quote-submission.js?v=protocolo-20261204";
+import { createParticipantsFields, participantSummary } from "/assets/quote-participants.js?v=1";
 
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
@@ -41,6 +42,7 @@ const contactBack = quoteForm.querySelector("[data-contact-back]");
 const resultSummary = quoteForm.querySelector("[data-result-summary]");
 const answersField = quoteForm.querySelector("[data-answers-field]");
 const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
+const quoteParticipants = createParticipantsFields(quoteForm);
 
 const quoteReceipt = document.querySelector("[data-quote-receipt]");
 const quoteWhatsApp = quoteReceipt.querySelector("[data-quote-receipt-whatsapp]");
@@ -136,6 +138,7 @@ const showIntro = () => {
   answers = Array(diagnosticQuestions.length).fill(null);
   diagnosticResult = null;
   quoteForm.reset();
+  quoteParticipants.reset();
   answersField.value = "";
   diagnosticIntro.hidden = false;
   quoteProgress.hidden = true;
@@ -369,6 +372,7 @@ quoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = quoteForm.querySelector("button[type='submit']");
   if (submitButton.disabled) return;
+  quoteParticipants.sync();
   const contactData = new FormData(quoteForm);
   const shareableAnswers = getShareableAnswers(answers);
   const message = [
@@ -386,7 +390,7 @@ quoteForm.addEventListener("submit", async (event) => {
     `WhatsApp: ${contactData.get("whatsapp") || ""}`,
     `Cidade: ${contactData.get("cidade") || ""}`,
     `Cotação para: ${contactData.get("cotacao_para") || ""}`,
-    `Idades dos participantes: ${contactData.get("idades_participantes") || ""}`,
+    participantSummary(contactData).join(": "),
     `Plano ou seguro atual: ${contactData.get("plano_atual") || ""}`
   ].filter(Boolean).join("\n");
 
@@ -417,6 +421,7 @@ quoteForm.addEventListener("submit", async (event) => {
 const directQuoteModal = document.querySelector("[data-direct-quote-modal]");
 const directQuoteForm = directQuoteModal.querySelector("[data-direct-quote-form]");
 const submitDirectQuote = createQuoteSubmitter("cotacao_direta_saude_internacional");
+const directParticipants = createParticipantsFields(directQuoteForm);
 const directQuoteOpeners = document.querySelectorAll("[data-direct-quote-open]");
 const directQuoteClosers = directQuoteModal.querySelectorAll("[data-direct-quote-close]");
 const directQuoteSteps = [...directQuoteModal.querySelectorAll("[data-direct-quote-step]")];
@@ -458,10 +463,11 @@ const validateDirectStep = () =>
   directFields(directQuoteSteps[directQuoteStep]).every((field) => field.reportValidity());
 
 const renderDirectSummary = () => {
+  directParticipants.sync();
   const data = new FormData(directQuoteForm);
   const items = [
     ["Cotação para", data.get("cotacao_para")],
-    ["Participantes", data.get("idades_participantes")],
+    participantSummary(data),
     ["Uso principal", data.get("uso_cobertura")]
   ];
   directSummary.replaceChildren();
@@ -508,6 +514,7 @@ const resetDirectQuote = () => {
   directAdvanceTimer = null;
   directQuoteForm.reset();
   directAudienceField.value = "";
+  directParticipants.reset();
   directAudienceOptions.forEach((option) => option.classList.remove("selected"));
   showDirectQuoteStep(0);
 };
@@ -535,6 +542,7 @@ const setDirectQuoteModal = (open) => {
 directAudienceOptions.forEach((option) => {
   option.addEventListener("click", () => {
     directAudienceField.value = option.dataset.directChoice;
+    directParticipants.sync();
     directAudienceOptions.forEach((item) => item.classList.toggle("selected", item === option));
     window.clearTimeout(directAdvanceTimer);
     directAdvanceTimer = window.setTimeout(() => showDirectQuoteStep(1, { track: true }), 220);
@@ -577,6 +585,7 @@ directQuoteForm.addEventListener("submit", async (event) => {
     showDirectQuoteStep(0);
     return;
   }
+  directParticipants.sync();
   const invalidStep = directQuoteSteps.findIndex((step) =>
     directFields(step).some((field) => !field.validity.valid)
   );
@@ -591,7 +600,7 @@ directQuoteForm.addEventListener("submit", async (event) => {
     "Olá, gostaria de solicitar uma cotação de saúde internacional.",
     "",
     `Cotação para: ${data.get("cotacao_para") || ""}`,
-    `Idades dos participantes: ${data.get("idades_participantes") || ""}`,
+    participantSummary(data).join(": "),
     `Possui plano atual: ${data.get("possui_plano_atual") || ""}`,
     `Plano ou operadora atual: ${data.get("plano_atual") || ""}`,
     `Uso pretendido: ${data.get("uso_cobertura") || ""}`,

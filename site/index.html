@@ -3011,6 +3011,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .quote-receipt h2 { margin: 0 0 8px; font-size: 1.6rem; }
       .quote-receipt p { margin: 0 0 14px; }
       .quote-receipt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+      .quote-participant-fields { grid-column: 1 / -1; min-width: 0; }
+      .quote-participant-fields [hidden] { display: none !important; }
+      .quote-participant-fields .quote-age-panel { display: block; padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+      .quote-participant-fields .quote-age-panel legend { color: var(--navy); font-size: .8rem; font-weight: 850; margin-bottom: 8px; padding: 0; }
+      .quote-age-rows { display: grid; gap: 8px; }
+      .quote-age-row {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: center; gap: 8px;
+        border: 1px solid rgba(6, 36, 63, .15); border-radius: 10px; padding: 8px 10px; background: var(--white);
+      }
+      .quote-age-row > span { color: var(--navy); font-size: .82rem; font-weight: 780; }
+      .quote-participant-fields .quote-age-row select,
+      .quote-participant-fields .quote-employee-panel select { min-width: 0; width: 100%; min-height: 44px; }
+      .quote-age-add, .quote-age-remove {
+        border: 1px solid rgba(6, 36, 63, .2); border-radius: 7px; background: var(--white);
+        color: var(--navy); min-height: 36px; padding: 6px 10px; font: inherit; font-size: .76rem; font-weight: 750; cursor: pointer;
+      }
+      .quote-age-add { margin-top: 9px; min-height: 42px; background: #fff5d8; border-color: #e0b85c; }
+      .quote-age-add:hover, .quote-age-remove:hover { border-color: var(--teal); }
+      .quote-age-add:focus-visible, .quote-age-remove:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      @media (max-width: 420px) {
+        .quote-age-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) auto; padding: 7px; gap: 6px; }
+        .quote-age-remove { padding-inline: 5px; }
+      }
     </style>
     <link rel="stylesheet" href="/assets/editorial-theme.css" />
     <link rel="stylesheet" href="/assets/editorial-layout.css?v=4" />
@@ -3398,9 +3421,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </section>
 
             <section class="direct-quote-step" data-direct-quote-step="1" hidden>
-              <div class="direct-quote-heading"><span>Participantes</span><h3>Quem precisa entrar na análise?</h3><p>As idades e o plano atual influenciam elegibilidade, custo e alternativas disponíveis.</p></div>
+              <div class="direct-quote-heading"><span>Participantes</span><h3>Quem precisa entrar na análise?</h3><p>Informe quem precisa de cobertura e se já existe um plano ou seguro.</p></div>
               <fieldset class="direct-quote-fields">
-                <label class="field-wide">Idades de todos os participantes<textarea name="idades_participantes" placeholder="Ex.: titular 42, cônjuge 39, filhos 8 e 12" required></textarea></label>
+                <div class="field-wide quote-participant-fields" data-quote-participants></div>
                 <label>Possui plano ou seguro atualmente?<select name="possui_plano_atual" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
                 <label>Qual é o plano ou operadora atual?<input name="plano_atual" type="text" placeholder="Ex.: Bradesco, SulAmérica ou não possui" /></label>
               </fieldset>
@@ -3523,7 +3546,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="seu@email.com" required /></label>
                 <label>Cidade<input name="cidade" type="text" autocomplete="address-level2" placeholder="Cidade / UF" /></label>
                 <label>Cotação para quem?<select name="cotacao_para"><option>Somente para mim</option><option>Para mim e cônjuge</option><option>Para família</option><option>Para sócios</option><option>Para equipe/empresa</option></select></label>
-                <label>Idades dos participantes<textarea name="idades_participantes" placeholder="Ex.: titular 42, cônjuge 39, filhos 8 e 12"></textarea></label>
+                <div class="field-wide quote-participant-fields" data-quote-participants></div>
                 <label>Plano ou seguro atual<input name="plano_atual" type="text" placeholder="Operadora ou informe que não possui" /></label>
               </fieldset>
               <div class="quote-actions"><button class="quote-back-button" type="button" data-contact-back>Voltar ao resultado</button><button class="btn btn-gold" type="submit">Solicitar cotação</button></div>
@@ -3543,7 +3566,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </dialog>
 
-    <script type="module" src="/assets/diagnostic-ui.js?v=editorial-20261204"></script>
+    <script type="module" src="/assets/diagnostic-ui.js?v=participantes-20261205"></script>
     <script type="module" src="/assets/hospital-strip.js"></script>
   </body>
 </html>
