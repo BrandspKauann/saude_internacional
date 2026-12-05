@@ -184,7 +184,6 @@ html body { color: var(--ink); background: var(--paper); }
 .hero-card .check { flex: 0 0 27px; width: 27px; height: 27px; margin: 0; background: #0a8e57; color: white; border: 0; }
 .hero-card .check::before { border-color: white; }
 .editorial-home .hero-card li { color: var(--ink); font-size: .98rem; }
-.editorial-home .hospital-strip { background: #eae6e0; border-color: var(--line); }
 .editorial-home .section { background: var(--paper); }
 .editorial-home .section.white { background: #faf9f6; }
 .editorial-home .section.dark, .footer:is(#contato, footer.footer) { color: white; background: linear-gradient(116deg, #0b2131, #153948); }
