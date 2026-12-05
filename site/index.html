@@ -2972,13 +2972,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .direct-quote-heading h3 { margin: 0; color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.08; }
       .direct-quote-heading p { max-width: 620px; margin: 12px 0 0; color: var(--muted); line-height: 1.65; }
       .direct-quote-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .direct-quote-option { position: relative; display: grid; min-height: 70px; grid-template-columns: 36px minmax(0, 1fr) 22px; gap: 12px; align-items: center; padding: 14px 16px; color: var(--navy); text-align: left; background: var(--white); border: 1px solid rgba(6, 36, 63, 0.14); border-radius: 8px; cursor: pointer; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+      .direct-quote-option { --option-photo-size: 48px; position: relative; display: grid; min-height: 72px; grid-template-columns: var(--option-photo-size) minmax(0, 1fr) 22px; gap: 12px; align-items: center; padding: 11px 14px; color: var(--navy); text-align: left; background: var(--white); border: 1px solid rgba(6, 36, 63, 0.14); border-radius: 8px; cursor: pointer; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
       .direct-quote-option:hover, .direct-quote-option:focus-visible { border-color: var(--teal); box-shadow: 0 12px 28px rgba(6, 36, 63, 0.09); outline: none; transform: translateY(-2px); }
       .direct-quote-option.selected { background: rgba(10, 166, 166, 0.055); border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
-      .direct-quote-option-index, .direct-quote-option-check { display: grid; place-items: center; border-radius: 50%; }
-      .direct-quote-option-index { width: 36px; height: 36px; color: var(--teal); font-size: 0.76rem; font-weight: 900; background: rgba(10, 166, 166, 0.1); }
+      .direct-quote-option-check { display: grid; place-items: center; border-radius: 50%; }
+      .direct-quote-option-photo { display: block; width: var(--option-photo-size); height: var(--option-photo-size); object-fit: cover; border-radius: 9px; background: #e7eeeb; }
       .direct-quote-option-check { width: 22px; height: 22px; color: transparent; border: 1px solid rgba(6, 36, 63, 0.24); }
-      .direct-quote-option.selected .direct-quote-option-index, .direct-quote-option.selected .direct-quote-option-check { color: var(--white); background: var(--teal); border-color: var(--teal); }
+      .direct-quote-option.selected .direct-quote-option-check { color: var(--white); background: var(--teal); border-color: var(--teal); }
       .direct-quote-option-copy strong, .direct-quote-option-copy small { display: block; }
       .direct-quote-option-copy strong { font-size: 0.92rem; line-height: 1.3; }
       .direct-quote-option-copy small { margin-top: 3px; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
@@ -3004,6 +3004,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .direct-quote-main { padding: 24px 20px 28px; }
         .direct-quote-progress { margin: 0 42px 22px 0; }
         .direct-quote-options, .direct-quote-fields, .direct-quote-summary { grid-template-columns: 1fr; }
+        .direct-quote-option { --option-photo-size: 44px; min-height: 68px; }
         .direct-quote-fields .field-wide { grid-column: auto; }
       }
       .quote-receipt { width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: clamp(20px, 5vw, 32px); border: 0; border-radius: 14px; color: var(--navy); background: var(--white); box-shadow: 0 20px 60px rgba(6, 36, 63, .25); }
@@ -3412,11 +3413,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <section class="direct-quote-step" data-direct-quote-step="0">
               <div class="direct-quote-heading"><span>Primeiro, o cenário</span><h3>Para quem você deseja solicitar a cotação?</h3><p>Selecione a composição que mais se aproxima da sua necessidade atual.</p></div>
               <div class="direct-quote-options" data-direct-audience-options>
-                <button class="direct-quote-option" type="button" data-direct-choice="Somente para mim"><span class="direct-quote-option-index">A</span><span class="direct-quote-option-copy"><strong>Somente para mim</strong><small>Cotação individual</small></span><span class="direct-quote-option-check">✓</span></button>
-                <button class="direct-quote-option" type="button" data-direct-choice="Para mim e cônjuge"><span class="direct-quote-option-index">B</span><span class="direct-quote-option-copy"><strong>Para mim e cônjuge</strong><small>Duas pessoas na análise</small></span><span class="direct-quote-option-check">✓</span></button>
-                <button class="direct-quote-option" type="button" data-direct-choice="Para família"><span class="direct-quote-option-index">C</span><span class="direct-quote-option-copy"><strong>Para a família</strong><small>Titular e dependentes</small></span><span class="direct-quote-option-check">✓</span></button>
-                <button class="direct-quote-option" type="button" data-direct-choice="Para sócios"><span class="direct-quote-option-index">D</span><span class="direct-quote-option-copy"><strong>Para sócios</strong><small>Empresários ou parceiros</small></span><span class="direct-quote-option-check">✓</span></button>
-                <button class="direct-quote-option" type="button" data-direct-choice="Para equipe ou empresa"><span class="direct-quote-option-index">E</span><span class="direct-quote-option-copy"><strong>Para equipe ou empresa</strong><small>Benefício executivo ou corporativo</small></span><span class="direct-quote-option-check">✓</span></button>
+                <button class="direct-quote-option" type="button" data-direct-choice="Somente para mim"><img class="direct-quote-option-photo" src="/assets/cotacao/perfil-individual.webp" width="48" height="48" alt="" decoding="async" fetchpriority="low"><span class="direct-quote-option-copy"><strong>Somente para mim</strong><small>Cotação individual</small></span><span class="direct-quote-option-check">✓</span></button>
+                <button class="direct-quote-option" type="button" data-direct-choice="Para mim e cônjuge"><img class="direct-quote-option-photo" src="/assets/cotacao/perfil-casal.webp" width="48" height="48" alt="" decoding="async" fetchpriority="low"><span class="direct-quote-option-copy"><strong>Para mim e cônjuge</strong><small>Duas pessoas na análise</small></span><span class="direct-quote-option-check">✓</span></button>
+                <button class="direct-quote-option" type="button" data-direct-choice="Para família"><img class="direct-quote-option-photo" src="/assets/cotacao/perfil-familia.webp" width="48" height="48" alt="" decoding="async" fetchpriority="low"><span class="direct-quote-option-copy"><strong>Para a família</strong><small>Titular e dependentes</small></span><span class="direct-quote-option-check">✓</span></button>
+                <button class="direct-quote-option" type="button" data-direct-choice="Para sócios"><img class="direct-quote-option-photo" src="/assets/cotacao/perfil-socios.webp" width="48" height="48" alt="" decoding="async" fetchpriority="low"><span class="direct-quote-option-copy"><strong>Para sócios</strong><small>Empresários ou parceiros</small></span><span class="direct-quote-option-check">✓</span></button>
+                <button class="direct-quote-option" type="button" data-direct-choice="Para equipe ou empresa"><img class="direct-quote-option-photo" src="/assets/cotacao/perfil-empresa.webp" width="48" height="48" alt="" decoding="async" fetchpriority="low"><span class="direct-quote-option-copy"><strong>Para equipe ou empresa</strong><small>Benefício executivo ou corporativo</small></span><span class="direct-quote-option-check">✓</span></button>
               </div>
             </section>
 
