@@ -41,12 +41,12 @@
 .ed-intel-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; }
 .ed-feature { min-width: 0; }
 .ed-feature a { display: grid; min-height: 390px; isolation: isolate; position: relative; align-items: end; overflow: hidden; border-radius: 8px; }
-.ed-feature a::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,transparent 18%, #09253525 38%,#0a1f2f 100%); z-index: -1; }
-.ed-feature img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ed-feature a::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 29%, #0a1f2f20 44%, #0a1f2fce 70%, #0a1f2f 100%); z-index: -1; }
+.ed-feature img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .ed-feature a > div { padding: 26px; color: #fff; }
 .ed-feature h3 { font-size: 1.85rem; line-height: 1.1; margin: 7px 0 13px; max-width: 21ch; }
 .ed-feature small, .ed-feature a > div > span { color: #f5c77a; font-weight: 770; }
-.ed-profiles .ed-photo { height: 425px; }
+.ed-profiles .ed-photo { aspect-ratio: 4 / 3; }
 .ed-profiles-list { border-top: 1px solid #c9c6bd; }
 .ed-profiles-list details { border-bottom: 1px solid #c9c6bd; }
 .ed-profiles-list summary, .ed-toc summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; font-weight: 800; }
@@ -171,8 +171,10 @@ body .footer .footer-lines a { overflow-wrap: anywhere; }
   .ed-intro :is(p, .btn) { justify-self: start; margin: 0; }
   .ed-profiles .ed-copy { grid-row: 1; }
   .ed-about .ed-copy { grid-row: 1; }
-  .ed-profiles .ed-photo, .ed-compare .ed-photo { height: 226px; }
-  .ed-feature a { min-height: 290px; }
+  .ed-profiles .ed-photo { aspect-ratio: 3 / 2; }
+  .ed-compare .ed-photo { height: 226px; }
+  .ed-feature a { min-height: 290px; background: #0a1f2f; }
+  .ed-feature img { height: auto; aspect-ratio: 3 / 2; mask-image: linear-gradient(#000 71%, transparent); }
   .ed-feature h3 { font-size: 1.55rem; }
   .ed-decision > img { position: relative; inset: auto; width: 100%; height: 200px; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); margin: 0 0 20px; }
   .ed-decision::after { display: none; }
