@@ -30,7 +30,7 @@ if (filters) {
 
 const articleBody = document.querySelector(".article-body, article.content");
 const headings = articleBody ? [...articleBody.querySelectorAll("h2")] : [];
-if (headings.length > 1) {
+if (headings.length > 1 && !articleBody.classList.contains("feature-copy")) {
   const toc = document.createElement("details");
   toc.className = "ed-toc";
   toc.open = true;
@@ -55,4 +55,17 @@ if (headings.length > 1) {
   } else {
     articleBody.prepend(toc);
   }
+}
+
+const copyLink = document.querySelector("[data-feature-copy]");
+if (copyLink && navigator.clipboard) {
+  copyLink.hidden = false;
+  copyLink.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('link[rel="canonical"]')?.href || location.href);
+      copyLink.textContent = "Link copiado";
+    } catch {
+      copyLink.textContent = "Copie pela barra de endereço";
+    }
+  });
 }

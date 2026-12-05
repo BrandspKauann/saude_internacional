@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
   }
 }

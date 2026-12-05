@@ -53,6 +53,9 @@ for (const section of ["blog", "inteligencia"]) {
       updated = updated.replace(/(<article class="article-main">)\s*(<img class="article-cover"[^>]*>)\s*(<p class="article-image-credit">[^<]*<\/p>)?\s*(<header class="article-head">[\s\S]*?<\/header>)/,
         '$1<div class="ed-article-mast">$4<figure class="ed-article-image">$2$3</figure></div>');
     }
+    if (updated.includes('class="feature-article"')) updated = updated.replace("editorial-reading.js?v=2", "editorial-reading.js?v=3");
     if (updated !== old) await writeFile(file, updated);
   }
 }
+
+await import("./apply-feature-articles.mjs");
