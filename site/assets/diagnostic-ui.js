@@ -40,7 +40,6 @@ const resultCta = quoteForm.querySelector("[data-result-cta]");
 const contactScreen = quoteForm.querySelector("[data-diagnostic-contact]");
 const contactBack = quoteForm.querySelector("[data-contact-back]");
 const resultSummary = quoteForm.querySelector("[data-result-summary]");
-const answersField = quoteForm.querySelector("[data-answers-field]");
 const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
 const quoteParticipants = createParticipantsFields(quoteForm);
 
@@ -60,6 +59,7 @@ const showQuoteReceipt = (message) => {
 
 const showQuoteError = (error) => {
   const messages = {
+    incomplete_diagnostic: "Confira as respostas do diagnóstico e a idade dos participantes ou a quantidade de funcionários antes de enviar.",
     invalid_contact: "Confira o e-mail e o número de WhatsApp, incluindo o DDD, e envie novamente.",
     rate_limited: "Aguarde alguns instantes antes de tentar enviar novamente.",
     temporarily_unavailable: "O formulário está indisponível no momento. Seus dados continuam preenchidos. Tente novamente em instantes."
@@ -139,7 +139,6 @@ const showIntro = () => {
   diagnosticResult = null;
   quoteForm.reset();
   quoteParticipants.reset();
-  answersField.value = "";
   diagnosticIntro.hidden = false;
   quoteProgress.hidden = true;
   quoteForm.hidden = true;
@@ -259,12 +258,6 @@ const renderAlerts = (alerts) => {
 
 const showResult = ({ track = true } = {}) => {
   if (!diagnosticResult) diagnosticResult = evaluateDiagnostic(answers);
-  const shareableAnswers = getShareableAnswers(answers);
-  const answerSummary = shareableAnswers
-    .map(({ question, answer }) => `${question}: ${answer}`)
-    .join("\n");
-
-  answersField.value = answerSummary;
   resultTag.textContent = diagnosticResult.tag;
   resultTitle.textContent = diagnosticResult.title;
   resultDescription.textContent = diagnosticResult.description;
@@ -371,10 +364,20 @@ window.addEventListener("keydown", (event) => {
 quoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = quoteForm.querySelector("button[type='submit']");
-  if (submitButton.disabled) return;
+  if (submitButton.disabled || contactScreen.hidden) return;
   quoteParticipants.sync();
+  if (!quoteForm.reportValidity()) return;
+  if (!diagnosticResult || answers.some((answer, index) => !diagnosticQuestions[index].options[answer])) {
+    showQuoteError({ cause: "incomplete_diagnostic" });
+    return;
+  }
+
   const contactData = new FormData(quoteForm);
-  const shareableAnswers = getShareableAnswers(answers);
+  const answerSummary = getShareableAnswers(answers)
+    .map(({ question, answer }) => `${question}: ${answer}`);
+  contactData.set("resultado_diagnostico", diagnosticResult.key);
+  contactData.set("respostas_diagnostico", answerSummary.join("\n"));
+
   const message = [
     "Olá, concluí o diagnóstico e gostaria de solicitar uma cotação.",
     "",
@@ -383,7 +386,7 @@ quoteForm.addEventListener("submit", async (event) => {
     diagnosticResult?.reasons.length ? `Por que chegamos aqui: ${diagnosticResult.reasons.join(" | ")}` : "",
     "",
     "Respostas do diagnóstico:",
-    ...shareableAnswers.map(({ question, answer }) => `${question}: ${answer}`),
+    ...answerSummary,
     "",
     `Nome: ${contactData.get("nome") || ""}`,
     `E-mail: ${contactData.get("email") || ""}`,
@@ -398,7 +401,7 @@ quoteForm.addEventListener("submit", async (event) => {
   submitButton.textContent = "Enviando...";
 
   try {
-    await submitQuote(new FormData(quoteForm));
+    await submitQuote(contactData);
   } catch (error) {
     showQuoteError(error);
     return;
