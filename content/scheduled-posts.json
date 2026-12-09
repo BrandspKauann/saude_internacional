@@ -1,6 +1,98 @@
 [
   {
     "status": "published",
+    "publishAt": "2026-12-09T12:02:26Z",
+    "title": "Transferência internacional de executivos: o que conferir no seguro saúde",
+    "slug": "seguro-saude-internacional-transferencia-executivos",
+    "category": "Empresas e expatriados",
+    "description": "Vai transferir um executivo para o exterior? Veja como avaliar vigência, elegibilidade de dependentes e rede médica no seguro saúde internacional.",
+    "readTime": 4,
+    "image": "seguro-saude-internacional-transferencia-executivos.webp",
+    "imageAlt": "Executivo e profissional de RH conversam com documentos à mesa em um escritório. Uma mala está ao lado do executivo.",
+    "authorOrganization": true,
+    "sourcesCheckedAt": "9 de dezembro de 2026",
+    "sections": [
+      {
+        "heading": "Separe a viagem inicial da residência no exterior",
+        "paragraphs": [
+          "Quando uma viagem de trabalho vira uma transferência, muda a rotina de quem precisa de cobertura. O executivo pode passar a morar no destino, receber a família em outra data e continuar trabalhando em mais de um país. Para o RH, o ponto de partida é montar essa sequência de datas e confirmar por escrito como a apólice se aplica a cada etapa.",
+          "Registre a data do primeiro embarque, a duração prevista, o país onde o executivo vai morar e os demais países em que precisará usar a cobertura. Se a família vier depois, anote as datas de chegada dos dependentes. Essa linha do tempo ajuda a colocar lado a lado propostas baseadas no mesmo cenário.",
+          "Pergunte como a proposta trata a mudança do país de residência e o atendimento fora da área contratada. As orientações públicas da Allianz Care mostram que uma mudança de residência pode alterar condições de um plano, mesmo quando o novo país está na área geográfica coberta por ele. É um motivo para confirmar os termos da proposta específica com a seguradora."
+        ]
+      },
+      {
+        "heading": "Coloque as datas de vigência na mesma página",
+        "paragraphs": [
+          "Peça a data prevista para a cobertura começar, a data efetiva confirmada pela seguradora e a data de encerramento do benefício anterior, quando houver. Verifique se titulares e dependentes têm a mesma data de inclusão e quais documentos a seguradora exige para a vigência pretendida. Antes de encerrar o benefício atual, confirme por escrito o início das coberturas que vão substituí-lo.",
+          "Em um cenário ilustrativo, o profissional se apresenta no exterior no começo do mês e a família embarca seis semanas depois. A proposta precisa esclarecer o atendimento do profissional na chegada, como os familiares entram no plano e o que acontece se a transferência for adiada ou se houver retorno ao Brasil. Uma confirmação por pessoa e por data torna a conversa com o RH mais objetiva."
+        ]
+      },
+      {
+        "heading": "Veja como a cobertura funcionaria no local",
+        "paragraphs": [
+          "Confirme quais serviços estão previstos para a rotina no país de residência e quais se aplicam durante viagens. Para a cidade onde o profissional vai viver, peça informações sobre unidades, rede, pagamento direto ou reembolso e procedimentos que exigem autorização. Para os dependentes, confirme elegibilidade e documentos individualmente, sem presumir que a inclusão acontece na mesma data do titular.",
+          "Se o projeto incluir os Estados Unidos ou outros destinos frequentes, peça que cada um conste na análise. Os guias de abrangência e reembolso na seção de leitura complementar ajudam a equipe a preparar as perguntas."
+        ]
+      },
+      {
+        "heading": "Organize a cotação com o cenário da transferência",
+        "paragraphs": [
+          "Na conversa inicial, envie o país de destino, a data aproximada de início, o número de pessoas e os demais países de uso. Separe as dúvidas que dependem de confirmação contratual ou de orientação local. Assim, a avaliação começa pelo cenário que será contratado, com tempo para comparar vigência, elegibilidade e forma de atendimento."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "A mesma apólice pode acompanhar o executivo se o país de residência mudar?",
+        "answer": "Depende das condições da apólice e do novo país. Peça à seguradora a confirmação escrita da elegibilidade, da cobertura e de qualquer alteração contratual antes da mudança."
+      },
+      {
+        "question": "Como comparar propostas quando os dependentes chegam em outra data?",
+        "answer": "Informe a data prevista de chegada de cada pessoa e compare as datas efetivas de inclusão e as exigências de documentação nas duas propostas."
+      }
+    ],
+    "keywords": [
+      "seguro saúde internacional para executivos",
+      "seguro saúde para expatriados",
+      "transferência internacional de executivos"
+    ],
+    "hashtags": [
+      "#SaúdeInternacional",
+      "#ExecutivosExpatriados",
+      "#MobilidadeCorporativa"
+    ],
+    "sources": [
+      {
+        "label": "Allianz Care: Orientações para empresas sobre área geográfica de cobertura",
+        "url": "https://www.allianzcare.com/en/business/emergencies-and-pre-authorization-process.html"
+      },
+      {
+        "label": "Allianz Care: Administração da apólice em mudança de residência",
+        "url": "https://www.allianzcare.com/en/support/member-resources/frequently-asked-questions/topics/administration-of-your-policy.html"
+      },
+      {
+        "label": "Cigna Global: Critérios para comparar seguro saúde internacional",
+        "url": "https://www.cignaglobal.com/resources/choosing-the-right-health-insurance"
+      }
+    ],
+    "related": [
+      {
+        "label": "como comparar cobertura com ou sem EUA",
+        "url": "https://www.saudeinternacional.com.br/blog/seguro-saude-internacional-com-ou-sem-eua/"
+      },
+      {
+        "label": "rede direta e reembolso",
+        "url": "https://www.saudeinternacional.com.br/blog/diferenca-entre-rede-direta-e-reembolso/"
+      },
+      {
+        "label": "Solicitar uma cotação para equipe ou empresa",
+        "url": "https://www.saudeinternacional.com.br/#solicitar-cotacao"
+      }
+    ],
+    "publishedAt": "2026-12-09T12:02:38.669Z"
+  },
+  {
+    "status": "published",
     "publishAt": "2026-12-02T12:41:23.043Z",
     "title": "Como levar remédios de uso contínuo ao exterior",
     "slug": "viajar-com-remedios-de-uso-continuo-exterior",
