@@ -3535,7 +3535,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <p>Preencha seus dados para que a equipe já conheça o contexto antes de conversar com você.</p>
               </div>
               <div class="diagnostic-result-summary"><span data-result-summary>Seu perfil será exibido aqui.</span></div>
-              <fieldset>
+              <fieldset data-diagnostic-contact-fields disabled>
+                <input type="hidden" name="resultado_diagnostico" />
+                <input type="hidden" name="respostas_diagnostico" />
                 <label>Nome completo<input name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required /></label>
                 <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required /></label>
                 <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="seu@email.com" required /></label>
@@ -3544,7 +3546,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="field-wide quote-participant-fields" data-quote-participants></div>
                 <label>Plano ou seguro atual<input name="plano_atual" type="text" placeholder="Operadora ou informe que não possui" /></label>
               </fieldset>
-              <div class="quote-actions"><button class="quote-back-button" type="button" data-contact-back>Voltar ao resultado</button><button class="btn btn-gold" type="submit">Solicitar cotação</button></div>
+              <div class="quote-actions"><button class="quote-back-button" type="button" data-contact-back>Voltar ao resultado</button><button class="btn btn-gold" type="submit" disabled>Solicitar cotação</button></div>
             </section>
           </form>
         </main>
@@ -3561,6 +3563,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </dialog>
 
-    <script type="module" src="/assets/diagnostic-ui.js?v=cotacao-20261206"></script>
+    <script type="module" src="/assets/diagnostic-ui.js?v=cotacao-20261209"></script>
   </body>
 </html>

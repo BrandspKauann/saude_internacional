@@ -4,7 +4,7 @@ import {
   getShareableAnswers
 } from "/assets/diagnostic-engine.js";
 import { createQuoteSubmitter } from "/assets/quote-submission.js?v=protocolo-20261204";
-import { createParticipantsFields, participantSummary } from "/assets/quote-participants.js?v=1";
+import { createParticipantsFields, participantSummary } from "/assets/quote-participants.js?v=2";
 
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
@@ -38,6 +38,10 @@ const resultAlerts = quoteForm.querySelector("[data-result-alerts]");
 const resultRestart = quoteForm.querySelector("[data-diagnostic-restart]");
 const resultCta = quoteForm.querySelector("[data-result-cta]");
 const contactScreen = quoteForm.querySelector("[data-diagnostic-contact]");
+const contactFields = contactScreen.querySelector("[data-diagnostic-contact-fields]");
+const quoteSubmitButton = contactScreen.querySelector("button[type='submit']");
+const quoteResultField = quoteForm.elements.namedItem("resultado_diagnostico");
+const quoteAnswersField = quoteForm.elements.namedItem("respostas_diagnostico");
 const contactBack = quoteForm.querySelector("[data-contact-back]");
 const resultSummary = quoteForm.querySelector("[data-result-summary]");
 const submitQuote = createQuoteSubmitter("cotacao_saude_internacional");
@@ -71,6 +75,7 @@ let questionIndex = -1;
 let answers = Array(diagnosticQuestions.length).fill(null);
 let diagnosticResult = null;
 let answerAdvanceTimer = null;
+let quoteSubmitting = false;
 
 const pushDataLayer = (payload) => {
   window.dataLayer = window.dataLayer || [];
@@ -128,7 +133,10 @@ const setStage = (activeStage) => {
 const setScreen = (screen) => {
   questionScreen.hidden = screen !== "question";
   resultScreen.hidden = screen !== "result";
-  contactScreen.hidden = screen !== "contact";
+  const contactOpen = screen === "contact";
+  contactScreen.hidden = !contactOpen;
+  contactFields.disabled = !contactOpen;
+  quoteSubmitButton.disabled = !contactOpen || quoteSubmitting;
 };
 
 const showIntro = () => {
@@ -138,6 +146,8 @@ const showIntro = () => {
   answers = Array(diagnosticQuestions.length).fill(null);
   diagnosticResult = null;
   quoteForm.reset();
+  quoteResultField.value = "";
+  quoteAnswersField.value = "";
   quoteParticipants.reset();
   diagnosticIntro.hidden = false;
   quoteProgress.hidden = true;
@@ -287,8 +297,21 @@ const showResult = ({ track = true } = {}) => {
   }
 };
 
+const prepareDiagnosticContact = () => {
+  if (!diagnosticResult || answers.some((answer, index) => !diagnosticQuestions[index].options[answer])) {
+    showQuoteError({ cause: "incomplete_diagnostic" });
+    return false;
+  }
+  quoteResultField.value = diagnosticResult.key;
+  quoteAnswersField.value = getShareableAnswers(answers)
+    .map(({ question, answer }) => question + ": " + answer).join("\n");
+  return true;
+};
+
 const showContact = () => {
+  if (!prepareDiagnosticContact()) return;
   setScreen("contact");
+  quoteParticipants.sync();
   setStage("contact");
   quoteProgress.style.setProperty("--diagnostic-progress", "100%");
   quoteStepLabel.textContent = "Etapa final";
@@ -363,20 +386,12 @@ window.addEventListener("keydown", (event) => {
 
 quoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const submitButton = quoteForm.querySelector("button[type='submit']");
-  if (submitButton.disabled || contactScreen.hidden) return;
+  if (quoteSubmitButton.disabled || contactScreen.hidden) return;
   quoteParticipants.sync();
-  if (!quoteForm.reportValidity()) return;
-  if (!diagnosticResult || answers.some((answer, index) => !diagnosticQuestions[index].options[answer])) {
-    showQuoteError({ cause: "incomplete_diagnostic" });
-    return;
-  }
+  if (!quoteForm.reportValidity() || !prepareDiagnosticContact()) return;
 
   const contactData = new FormData(quoteForm);
-  const answerSummary = getShareableAnswers(answers)
-    .map(({ question, answer }) => `${question}: ${answer}`);
-  contactData.set("resultado_diagnostico", diagnosticResult.key);
-  contactData.set("respostas_diagnostico", answerSummary.join("\n"));
+  const answerSummary = contactData.get("respostas_diagnostico").split("\n");
 
   const message = [
     "Olá, concluí o diagnóstico e gostaria de solicitar uma cotação.",
@@ -397,8 +412,9 @@ quoteForm.addEventListener("submit", async (event) => {
     `Plano ou seguro atual: ${contactData.get("plano_atual") || ""}`
   ].filter(Boolean).join("\n");
 
-  submitButton.disabled = true;
-  submitButton.textContent = "Enviando...";
+  quoteSubmitting = true;
+  quoteSubmitButton.disabled = true;
+  quoteSubmitButton.textContent = "Enviando...";
 
   try {
     await submitQuote(contactData);
@@ -406,8 +422,9 @@ quoteForm.addEventListener("submit", async (event) => {
     showQuoteError(error);
     return;
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Solicitar cotação";
+    quoteSubmitting = false;
+    quoteSubmitButton.disabled = contactScreen.hidden;
+    quoteSubmitButton.textContent = "Solicitar cotação";
   }
 
   setQuoteModal(false);

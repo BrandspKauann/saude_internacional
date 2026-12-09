@@ -77,6 +77,13 @@ export function createParticipantsFields(form) {
   }
 
   audience.addEventListener("change", sync);
+  form.addEventListener("formdata", ({ formData }) => {
+    sync();
+    if (panel.matches(":disabled")) formData.delete("idades_participantes");
+    else formData.set("idades_participantes", ages.value);
+    if (employees.matches(":disabled")) formData.delete("quantidade_funcionarios");
+    else formData.set("quantidade_funcionarios", employees.value);
+  });
   add.addEventListener("click", () => addRow({ removable: true, focus: true }));
   reset();
   return { sync, reset };

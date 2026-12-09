@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 const html = await fs.readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const diagnosticUi = await fs.readFile(new URL('../site/assets/diagnostic-ui.js', import.meta.url), 'utf8');
+const participants = await fs.readFile(new URL('../site/assets/quote-participants.js', import.meta.url), 'utf8');
 test('home aligns search snippet, H1 and quote action without changing lead delivery', () => {
   assert.equal((html.match(/<title>/g)||[]).length, 1);
   assert.equal((html.match(/<h1\b/g)||[]).length, 1);
@@ -27,7 +28,10 @@ test('home keeps diagnosis and direct quote as separate conversion paths', () =>
   assert.match(html, /href="#cotacao" data-quote-open/);
   assert.match(html, /href="#solicitar-cotacao" data-direct-quote-open/);
   assert.match(html, /id="solicitar-cotacao"/);
-  assert.match(html, /name="idades_participantes"/);
+  assert.match(participants, /name="idades_participantes"/);
+  assert.match(html, /<fieldset data-diagnostic-contact-fields disabled>/);
+  assert.match(html, /type="hidden" name="resultado_diagnostico"/);
+  assert.match(html, /type="hidden" name="respostas_diagnostico"/);
   assert.match(html, /name="uso_cobertura"/);
   assert.match(html, /name="nome"/);
   assert.match(html, /name="whatsapp"/);
