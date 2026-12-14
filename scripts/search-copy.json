@@ -1,0 +1,260 @@
+{
+  "/": {
+    "title": "Seguro saúde internacional | Peça sua cotação gratuita",
+    "description": "Em quais países você precisa de atendimento? Compare hospitais, franquia e reembolso no Brasil e no exterior. Solicite um orçamento para sua família ou empresa.",
+    "heading": "Seguro saúde internacional para sua rotina"
+  },
+  "/blog/": {
+    "title": "Seguro saúde no exterior: guias de cobertura e custos",
+    "description": "Vai estudar, trabalhar ou morar fora? Consulte os guias de rede médica, reembolso e custos para comparar propostas.",
+    "heading": "Guias de saúde internacional"
+  },
+  "/inteligencia/estrategia-saude-depende-de-cnpj/": {
+    "title": "Seu plano de saúde depende do CNPJ da empresa?",
+    "description": "Avalie como uma mudança na estrutura empresarial pode afetar o acesso da família ao plano atual."
+  },
+  "/inteligencia/franquia-seguro-saude-internacional/": {
+    "title": "Franquia no exterior: quem paga a primeira despesa?",
+    "description": "Confira como a participação do segurado entra na comparação do custo de atendimento."
+  },
+  "/inteligencia/seguro-internacional-so-para-milionarios/": {
+    "title": "Seguro internacional é só para quem tem alta renda?",
+    "description": "Compare frequência de viagens, orçamento disponível e necessidade de atendimento em outros países."
+  },
+  "/inteligencia/pre-existencias-seguro-saude-internacional/": {
+    "title": "Condição preexistente: perguntas para a seguradora",
+    "description": "Veja por que a avaliação do histórico de saúde merece atenção antes de aceitar uma proposta."
+  },
+  "/inteligencia/titular-falece-continuidade-familiar/": {
+    "title": "Falecimento do titular: perguntas sobre os dependentes",
+    "description": "Confirme as condições de continuidade da família e os contatos da seguradora antes de precisar deles."
+  },
+  "/inteligencia/holding-familiar-e-saude/": {
+    "title": "Saúde no planejamento da holding familiar",
+    "description": "Discuta como manter o acesso médico dos familiares ao rever a estrutura patrimonial."
+  },
+  "/blog/seguro-internacional-para-estudantes-e-intercambistas/": {
+    "title": "Seguro saúde para intercâmbio: o que os pais devem conferir",
+    "description": "Compare exigências da instituição, datas de estadia e acesso a atendimento perto da escola."
+  },
+  "/blog/seguro-internacional-e-imposto-de-renda-posso-deduzir-no-irpf-ou-na-empresa/": {
+    "title": "Seguro saúde internacional no Imposto de Renda",
+    "description": "Separe as dúvidas sobre contratação pela empresa ou pessoa física para conferir a documentação com o contador."
+  },
+  "/blog/saude-mental-seguro-internacional-cobertura-psicologo-psiquiatra/": {
+    "title": "Psicólogo e psiquiatra no seguro saúde internacional",
+    "description": "Confira se a proposta prevê consultas, quais limites se aplicam e como localizar profissionais no exterior."
+  },
+  "/blog/franquia-reembolso-seguro-saude-internacional/": {
+    "title": "Franquia ou coparticipação: como ler os custos do seguro",
+    "description": "Localize dedutíveis, limites e despesas por utilização para comparar o custo em diferentes cenários."
+  },
+  "/blog/telemedicina-e-saude-digital-no-exterior-como-funciona-no-seguro-saude-internacional/": {
+    "title": "Telemedicina fora do Brasil: como consultar a seguradora",
+    "description": "Antes de viajar, verifique os canais digitais, os idiomas disponíveis e as condições de atendimento à distância."
+  },
+  "/blog/seguro-saude-internacional-doencas-cronicas/": {
+    "title": "Diabetes e hipertensão no seguro saúde internacional",
+    "description": "Entenda quais dúvidas levar à análise de aceitação sobre doenças crônicas e tratamento contínuo."
+  },
+  "/blog/diferenca-entre-rede-direta-e-reembolso/": {
+    "title": "Rede direta ou reembolso no exterior: qual a diferença?",
+    "description": "Veja quando perguntar sobre pagamento ao hospital e como planejar as despesas de uma consulta fora da rede."
+  },
+  "/blog/reembolso-problemas-seguro-saude/": {
+    "title": "Reembolso no exterior: como evitar pendências no pedido",
+    "description": "Confira os comprovantes e canais de envio antes de solicitar a análise da despesa médica."
+  },
+  "/blog/cobertura-maternidade-seguro-internacional/": {
+    "title": "Seguro internacional para maternidade: o que comparar",
+    "description": "Pergunte sobre carência, pré-natal, parto e inclusão do recém-nascido antes de escolher uma proposta."
+  },
+  "/blog/seguro-saude-internacional-fora-do-brasil/": {
+    "title": "Já estou fora do Brasil. Posso contratar seguro saúde?",
+    "description": "Informe onde mora e desde quando está no país para verificar as condições de contratação no exterior."
+  },
+  "/blog/parto-nos-eua-quanto-custa-ter-filhos-no-exterior/": {
+    "title": "Quanto custa um parto nos EUA? O que incluir na conta",
+    "description": "Considere as despesas hospitalares e os cuidados com o recém-nascido ao avaliar limites de maternidade."
+  },
+  "/blog/best-doctors-insurance-excelencia-em-saude-internacional-premium/": {
+    "title": "Best Doctors Insurance: o que avaliar na proposta",
+    "description": "Examine a rede nos países de interesse e confirme como funciona o acesso a uma segunda opinião médica."
+  },
+  "/blog/seguro-internacional-vumi/": {
+    "title": "VUMI: como comparar opções de saúde internacional",
+    "description": "Avalie os países atendidos, a rede de hospitais e as condições do produto ofertado para sua residência."
+  },
+  "/blog/seguro-cartao-vs-saude-internacional/": {
+    "title": "Seguro do cartão ou seguro saúde para o exterior?",
+    "description": "Confira duração, finalidade da viagem e restrições do cartão antes de decidir sobre proteção médica contínua."
+  },
+  "/blog/seguro-saude-internacional-cidadania-europeia/": {
+    "title": "Cidadania italiana e mudança para a Europa: qual seguro?",
+    "description": "Distinga as necessidades dos primeiros dias de viagem das consultas e exames de quem vai morar na Europa."
+  },
+  "/blog/ever-insurance-seguro-saude-internacional/": {
+    "title": "Ever Insurance: critérios para avaliar o seguro saúde",
+    "description": "Conheça o perfil da seguradora e as perguntas a fazer sobre atendimento no Brasil e fora do país."
+  },
+  "/blog/geoblue-seguro-saude-internacional-americano/": {
+    "title": "GeoBlue: o que verificar sobre atendimento nos EUA",
+    "description": "Confira elegibilidade e acesso à rede médica americana antes de comparar uma opção da GeoBlue."
+  },
+  "/blog/cigna-seguro-saude-internacional-brasil/": {
+    "title": "Cigna no Brasil: como avaliar rede e franquia",
+    "description": "Confira a elegibilidade para o país de residência e as condições da proposta para atendimento internacional."
+  },
+  "/blog/filho-25-anos-saiu-do-plano-e-agora/": {
+    "title": "Filho saiu do plano da empresa: como evitar um intervalo?",
+    "description": "Confirme a data de saída do dependente e os prazos de contratação antes de escolher uma alternativa."
+  },
+  "/blog/seguro-viagem-cartao-credito-saude-internacional-diferencas/": {
+    "title": "Seguro viagem ou saúde internacional para estadias longas?",
+    "description": "Compare atendimento emergencial e acompanhamento de rotina conforme o tempo que pretende passar no exterior."
+  },
+  "/blog/o-que-e-seguro-saude-internacional-quando-faz-sentido/": {
+    "title": "Como funciona o seguro saúde internacional?",
+    "description": "Entenda a relação entre área geográfica, rede e reembolso para decidir se vale pedir uma análise."
+  },
+  "/blog/plano-nacional-ou-seguro-internacional-comparando-modelos/": {
+    "title": "Plano nacional ou internacional: qual atende sua família?",
+    "description": "Compare onde cada pessoa precisa de atendimento e quais hospitais quer manter ao avaliar os dois modelos."
+  },
+  "/blog/franquia-anual-seguro-saude-internacional-planejamento/": {
+    "title": "Franquia anual: como comparar o custo total do seguro",
+    "description": "Simule um ano com poucas consultas e outro com despesas maiores para discutir a franquia da proposta."
+  },
+  "/blog/pre-existencia-o-que-declarar-saude-internacional/": {
+    "title": "O que declarar sobre preexistências no seguro internacional?",
+    "description": "Organize o histórico de saúde e esclareça as perguntas da declaração durante a análise de contratação."
+  },
+  "/blog/check-up-internacional-beneficio-real-ou-marketing/": {
+    "title": "Check-up internacional: limites e condições a consultar",
+    "description": "Verifique os exames previstos e a frequência permitida antes de comparar benefícios preventivos."
+  },
+  "/blog/saude-mental-exterior-cobertura-teleconsulta-acompanhamento/": {
+    "title": "Saúde mental no exterior: como planejar o acompanhamento",
+    "description": "Pergunte sobre continuidade de consultas e teleatendimento quando a rotina envolve mais de um país."
+  },
+  "/blog/doencas-cronicas-saude-internacional-avaliar-sem-falsas-expectativas/": {
+    "title": "Doença crônica e mudança de país: como planejar cuidados",
+    "description": "Mapeie os atendimentos recorrentes e confirme o que a seguradora aceita antes de mudar de residência."
+  },
+  "/blog/maternidade-internacional-planejamento-antes-da-gravidez/": {
+    "title": "Planeja engravidar no exterior? Como avaliar o seguro",
+    "description": "Compare a data de início pretendida com os prazos e condições de maternidade descritos em cada proposta."
+  },
+  "/blog/cidadania-europeia-saude-viver-na-europa/": {
+    "title": "Morar na Europa com cidadania: como avaliar a rede médica",
+    "description": "Confira as condições de acesso no país de destino e o que considerar ao comparar atendimento privado."
+  },
+  "/blog/morar-parte-do-ano-fora-do-brasil-logica-de-saude/": {
+    "title": "Passo parte do ano no exterior. Que seguro avaliar?",
+    "description": "Use o calendário de viagens e os locais das consultas de rotina para definir a área de cobertura desejada."
+  },
+  "/blog/tenho-sulamerica-o-que-muda-comparar-saude-internacional/": {
+    "title": "SulAmérica e seguro internacional: o que comparar?",
+    "description": "Liste os hospitais utilizados no Brasil e as necessidades fora do país antes de avaliar uma mudança."
+  },
+  "/blog/tenho-bradesco-saude-faz-sentido-avaliar-internacional/": {
+    "title": "Bradesco Saúde e seguro internacional: como avaliar a troca",
+    "description": "Compare a rede atual, o reembolso e o uso previsto no exterior antes de substituir o plano da família."
+  },
+  "/blog/reajuste-plano-de-saude-sinal-para-rever-estrategia/": {
+    "title": "Reajuste do plano de saúde: quando pedir outra cotação?",
+    "description": "Reveja o histórico de aumentos e a utilização da família para identificar quais propostas vale comparar."
+  },
+  "/blog/custo-invisivel-comparar-saude-apenas-pelo-preco/": {
+    "title": "Preço do seguro saúde: quais custos ficam fora da parcela?",
+    "description": "Inclua franquia e possíveis desembolsos com atendimento na comparação de dois orçamentos."
+  },
+  "/blog/quando-plano-nacional-pode-ser-melhor-escolha/": {
+    "title": "Quando manter o plano nacional de saúde?",
+    "description": "Veja como uma rotina concentrada no Brasil e a rede já utilizada influenciam a escolha da família."
+  },
+  "/blog/rh-c-level-saude-internacional-beneficio-executivo-retencao/": {
+    "title": "Seguro saúde para diretoria: como o RH avalia a proposta",
+    "description": "Relacione viagens, dependentes e política de benefícios ao comparar proteção internacional para executivos."
+  },
+  "/blog/brasileiros-vida-internacional-saude-rotina-fronteiras/": {
+    "title": "Brasileiros entre países: como organizar a assistência",
+    "description": "Defina onde manter consultas de rotina e como conferir a rede nos destinos mais frequentes."
+  },
+  "/blog/familias-55-70-continuidade-saude-internacional/": {
+    "title": "Seguro saúde após os 55 e 70 anos: o que conferir",
+    "description": "Discuta regras de aceitação e renovação ao planejar a continuidade do atendimento familiar."
+  },
+  "/blog/saude-internacional-para-executivos-previsibilidade-beneficio/": {
+    "title": "Executivo que viaja a trabalho: qual rede médica avaliar?",
+    "description": "Mapeie os destinos de negócios e compare acesso hospitalar e custos previstos nas propostas."
+  },
+  "/blog/saude-internacional-para-medicos-autonomia-na-decisao/": {
+    "title": "Seguro saúde para médicos: como avaliar a livre escolha",
+    "description": "Compare o acesso aos especialistas desejados e os limites para consultas fora da rede conveniada."
+  },
+  "/blog/holding-familiar-saude-estrutura-patrimonial-acesso-medico/": {
+    "title": "Holding familiar: como planejar despesas médicas",
+    "description": "Inclua os custos de atendimento e a autonomia dos dependentes na discussão sobre patrimônio familiar."
+  },
+  "/blog/estrategia-de-saude-depende-da-sobrevivencia-de-um-cnpj/": {
+    "title": "Saída da empresa: o que acontece com o plano de saúde?",
+    "description": "Confira o vínculo da proteção médica com a empresa e organize alternativas antes de mudar de atividade."
+  },
+  "/blog/o-que-acontece-se-titular-falecer-continuidade-saude/": {
+    "title": "Seguro saúde após a morte do titular: o que revisar",
+    "description": "Identifique no contrato quem pode solicitar a continuidade e quais condições precisam ser confirmadas."
+  },
+  "/blog/continuidade-familiar-protecao-medica-mudancas-de-vida/": {
+    "title": "Mudanças na família: quando rever o seguro saúde?",
+    "description": "Antecipe as perguntas sobre dependentes, residência e vínculo profissional ao atualizar a proteção familiar."
+  },
+  "/blog/liberdade-medica-saude-internacional-sem-promessas-exageradas/": {
+    "title": "Livre escolha médica no exterior: quais são os limites?",
+    "description": "Verifique como a proposta trata consultas fora da rede e qual despesa pode ficar por sua conta."
+  },
+  "/blog/hospitais-de-referencia-lista-nao-conta-historia-inteira/": {
+    "title": "Como confirmar se um hospital atende seu seguro",
+    "description": "Confira a unidade, o produto e o tipo de procedimento antes de contar com um hospital de referência."
+  },
+  "/blog/reembolso-medico-internacional-documentos-prazos-limites/": {
+    "title": "Reembolso médico internacional: documentos e prazos",
+    "description": "Confira o que pedir ao prestador e onde localizar o prazo e o limite de reembolso na apólice."
+  },
+  "/blog/rede-parceira-pagamento-direto-saude-internacional/": {
+    "title": "Pagamento direto ao hospital no exterior: como confirmar",
+    "description": "Veja como verificar a rede parceira e quando perguntar sobre autorização antes do atendimento."
+  },
+  "/blog/analise-de-aceitacao-underwriting-saude-internacional/": {
+    "title": "Underwriting: como a seguradora avalia sua proposta",
+    "description": "Entenda o papel da declaração de saúde na análise de aceitação e o que conferir na resposta da seguradora."
+  },
+  "/blog/quanto-custa-seguro-saude-internacional-cotacao/": {
+    "title": "Quanto custa o seguro saúde internacional? Peça orçamento",
+    "description": "Idades, países e franquia mudam a comparação. Saiba quais dados reunir para receber uma cotação de seguro saúde internacional."
+  },
+  "/blog/autorizacao-previa-internacao-seguro-saude-internacional/": {
+    "title": "Internação no exterior: como consultar a autorização",
+    "description": "Organize os contatos do hospital e da seguradora para acompanhar o pedido e registrar o protocolo."
+  },
+  "/blog/seguro-saude-internacional-com-ou-sem-eua/": {
+    "title": "Incluir os EUA no seguro saúde? Compare duas cotações",
+    "description": "Veja como a área geográfica afeta a proposta e quais condições conferir para viagens aos Estados Unidos."
+  },
+  "/blog/evacuacao-medica-repatriacao-seguro-internacional/": {
+    "title": "Evacuação médica no exterior: o que verificar na apólice",
+    "description": "Confira as condições de transporte, o destino previsto e os canais de autorização do serviço."
+  },
+  "/blog/documentos-apolice-saude-internacional-organizacao-familiar/": {
+    "title": "Documentos do seguro saúde para viajar em família",
+    "description": "Deixe os dados da apólice e os canais de assistência acessíveis aos familiares antes da viagem."
+  },
+  "/blog/viajar-com-remedios-de-uso-continuo-exterior/": {
+    "title": "Como viajar com medicamentos de uso contínuo",
+    "description": "Confira as exigências do destino e planeje como levar a receita e os documentos necessários."
+  },
+  "/blog/seguro-saude-internacional-transferencia-executivos/": {
+    "title": "Transferência de executivos: seguro saúde na mudança",
+    "description": "Alinhe com o RH a data da transferência, a inclusão da família e a rede disponível na cidade de destino."
+  }
+}
