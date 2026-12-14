@@ -8,8 +8,7 @@ const siteDir = path.join(rootDir, "site");
 const distDir = path.join(rootDir, "dist");
 
 await rm(distDir, { recursive: true, force: true });
+applySearch(siteDir);
 await cp(siteDir, distDir, { recursive: true });
 
 console.log(`Static site copied to ${distDir}`);
-
-applySearch(distDir);
