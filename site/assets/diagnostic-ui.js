@@ -3,7 +3,7 @@ import {
   evaluateDiagnostic,
   getShareableAnswers
 } from "/assets/diagnostic-engine.js";
-import { createQuoteSubmitter } from "/assets/quote-submission.js?v=protocolo-20261204";
+import { createQuoteSubmitter } from "/assets/quote-submission.js?v=ux-20261215";
 import { createParticipantsFields, participantSummary } from "/assets/quote-participants.js?v=2";
 
 const header = document.querySelector("[data-header]");
@@ -202,6 +202,7 @@ const renderQuestion = () => {
 
 const selectAnswer = (optionIndex) => {
   window.clearTimeout(answerAdvanceTimer);
+  globalThis.dispatchEvent?.(new Event('hirayama:step'));
   answers[questionIndex] = optionIndex;
   questionOptions.querySelectorAll(".diagnostic-choice").forEach((choice) => {
     const selected = Number(choice.dataset.answerIndex) === optionIndex;

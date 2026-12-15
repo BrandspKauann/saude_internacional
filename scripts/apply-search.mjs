@@ -33,6 +33,7 @@ export function applySearch(root) {
         return start+JSON.stringify(data).replaceAll('<','\\u003c')+end;
       });
     if(!html.includes('<title>'+esc(title)+'</title>') || !html.includes('content="'+esc(description)+'"')) throw Error(route);
+    if (!html.includes('/behavior-v1.js')) html=html.replace('</head>','<script defer src="/behavior-v1.js"></script></head>');
     fs.writeFileSync(file,html);
   }
   xml=xml.replace(/<url>[\s\S]*?<\/url>/g,block=>{

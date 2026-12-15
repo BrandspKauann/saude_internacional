@@ -43,9 +43,11 @@ export const createQuoteSubmitter = (
 
     const result = await response.json().catch(() => null);
     if (!response.ok || result?.accepted !== true) {
+      globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'error' }));
       throw new Error("Quote submission was not confirmed.", { cause: result?.error });
     }
 
+    globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'ok' }));
     const { submissionId } = attempt;
     attempt = undefined;
     return submissionId;
