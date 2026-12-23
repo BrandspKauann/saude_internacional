@@ -8,7 +8,9 @@ test('home aligns search snippet, H1 and quote action without changing lead deli
   assert.equal((html.match(/<title>/g)||[]).length, 1);
   assert.equal((html.match(/<h1\b/g)||[]).length, 1);
   assert.equal((html.match(/<meta\s+name="description"/g)||[]).length, 1);
-  assert.match(html, /<title>Faça uma cotação gratuita agora \| Seguro saúde internacional<\/title>/);
+  assert.match(html, /<title>Seguro Saúde Internacional: Preços e Cotação Gratuita<\/title>/);
+  assert.match(html, /<meta\s+name="description"\s+content="[^"]*orçamento[^"]*preço[^"]*"/);
+  assert.match(html, /href="\/blog\/quanto-custa-seguro-saude-internacional-cotacao\/"/);
   assert.match(html, /Solicitar minha cotação/);
   assert.match(html, /id="comparar-planos"/);
   assert.match(html, /href="https:\/\/www\.saudeinternacional\.com\.br\/"/);
@@ -44,5 +46,5 @@ test('the homepage uses the editorial visual with a single brand in its primary 
   assert.match(html, /editorial-terminal\.webp/);
   assert.match(html, /class="process-band"/);
   assert.match(html, /Faça seu diagnóstico gratuito/);
-  assert.doesNotMatch(html.match(/<h1[^>]*>.*?<\/h1>/)[0], /saúde internacional/i);
+  assert.equal((html.match(/<h1[^>]*>.*?<\/h1>/)[0].match(/saúde internacional/gi) || []).length, 1);
 });
