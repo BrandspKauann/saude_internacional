@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/post/geoblue-seguro-saude-internacional-americano",
+      "destination": "/blog/geoblue-seguro-saude-internacional-americano/",
+      "permanent": true
+    },
+    {
+      "source": "/seguradoras/geoblue",
+      "destination": "/blog/geoblue-seguro-saude-internacional-americano/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/cotacao",

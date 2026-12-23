@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { createReadStream, existsSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,10 @@ import { fileURLToPath } from "node:url";
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
 const siteDir = path.join(rootDir, "site");
 const port = Number(process.env.PORT || 4174);
+const deployment = JSON.parse(readFileSync(path.join(rootDir, "vercel.json"), "utf8"));
+const permanentRoutes = new Map((deployment.redirects ?? [])
+  .filter(route => route.permanent)
+  .map(route => [route.source, route.destination]));
 
 const redirectRoutes = new Map([
   ["/ig", "/links?utm_source=instagram&utm_medium=social&utm_campaign=organico&utm_id=campanha_1&utm_content=bio"],
@@ -73,6 +77,12 @@ async function sendFile(res, filePath) {
 const server = createServer(async (req, res) => {
   const requestUrl = new URL(req.url || "/", "http://localhost");
   const normalizedPath = requestUrl.pathname.replace(/\/$/, "") || "/";
+  const permanent = permanentRoutes.get(normalizedPath);
+  if (permanent) {
+    res.writeHead(308, { Location: permanent + requestUrl.search });
+    res.end();
+    return;
+  }
   const redirectTarget = redirectRoutes.get(normalizedPath);
 
   if (redirectTarget) {
@@ -114,5 +124,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, "0.0.0.0", () => {
-  console.log(`Saude Internacional running at http://localhost:${port}`);
+  console.log(`Saude Internacional running at http://localhost:${server.address().port}`);
 });
