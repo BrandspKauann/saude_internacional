@@ -9,6 +9,16 @@
       "source": "/seguradoras/geoblue",
       "destination": "/blog/geoblue-seguro-saude-internacional-americano/",
       "permanent": true
+    },
+    {
+      "source": "/post/reembolso-problemas-seguro-saude",
+      "destination": "/blog/reembolso-problemas-seguro-saude/",
+      "permanent": true
+    },
+    {
+      "source": "/seguradoras/cigna",
+      "destination": "/blog/cigna-seguro-saude-internacional-brasil/",
+      "permanent": true
     }
   ],
   "rewrites": [
